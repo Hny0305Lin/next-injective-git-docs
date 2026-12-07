@@ -678,9 +678,15 @@ Note that the v4 `RepositoryCore` still derives repository ids with the literal 
 | v2 | *(none deployed)* | — |
 | v3 | `commitSha + packUris(string[])` | IPFS gateway, legacy path (frozen) |
 | v4 | `manifestDigest + manifestSize + bootstrapLocator + revision` | BYOS (`aws-s3` / `cloudflare-r2`) |
-| v5+ | Unknown | v4 ABI fallback + warning |
+| v5 (experimental) | Mode 1 ref and commit, encrypted manifest digest and size, and revision CAS | Encrypted packs via the standalone experiment's authorization service |
+| v6+ | Unknown | Standard Web may attempt the v4 ABI |
 
-Rules R1–R6: the on-chain `suiteVersion()` is authoritative (R1); v3 and older use the IPFS path (R2); v4 uses the BYOS path (R3); v5+ is best-effort with the latest known ABI (R4); V1 CosmWasm is a separate read-only archive (R5); exactly one `SuiteDirectory` is configured at a time (R6).
+Each EVM repository operation uses one verified `SuiteDirectory`. The CLI
+configures one per profile, and Web discovery can query multiple enabled
+directories. The standard Web app may attempt v4 ABI reads for versions
+outside its v3/v4 support table. The v5 private reader uses dedicated clients
+and authorization. See the [compatibility matrix](../docs/suite-version-compatibility.md)
+and [v5 acceptance notes](../docs/suite-v5-cypheros.md).
 
 ---
 

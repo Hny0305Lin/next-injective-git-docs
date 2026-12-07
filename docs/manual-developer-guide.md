@@ -144,10 +144,9 @@ Tagged releases publish `igit` and `git-remote-igit` for Linux, macOS, and
 Windows plus `checksums.txt`. The release workflow requires Go vet/tests and
 race tests, Web API/type/build tests, fixed `solc 0.8.24` compilation, Foundry
 suite tests, checked ABI and artifact parity, immutable profile guards, and
-deterministic asset checksums. The public CLI/Web profile guards intentionally
-require an **empty** `SuiteDirectory` until a separately reviewed cutover
-changes both profiles — see [release and cutover](release.md) for the full
-evidence list a cutover must present.
+deterministic asset checksums. The CLI gate checks for an empty built-in
+`SuiteDirectory`. The Web gate checks the testnet allowlist for v4 BYOS and
+v3 IPFS. See [release and cutover](release.md) for cutover evidence requirements.
 
 ## Working on the documentation
 

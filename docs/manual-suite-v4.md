@@ -2,7 +2,7 @@
 
 Status: manual chapter. Audience: users and developers. Last updated: 2026-10-05.
 
-Suite v4 is the current generation. It is the **storage-neutral successor**: the
+Suite v4 is the public BYOS path on Injective testnet. It is the **storage-neutral successor**: the
 chain holds a commitment to your repository's pack data, and the bytes
 themselves live in a cloud bucket **you own and administer**.
 

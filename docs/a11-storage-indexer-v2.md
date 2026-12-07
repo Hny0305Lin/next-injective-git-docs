@@ -1,6 +1,10 @@
 # P1.2 Storage Indexer V2 Migration
 
-**Status:** Implemented - Requires Testing and Production Validation
+**Status: HISTORICAL.** This page records the deprecated A11 indexer migration.
+The original implementation claims below describe the migration proposal and
+its work at the time. For the audited limitations, see R01–R02 in the
+[backlog](backlog.md). For the current Web Monitor, see the
+[Web application guide](manual-web-guide.md#public-monitor).
 
 ## Overview
 

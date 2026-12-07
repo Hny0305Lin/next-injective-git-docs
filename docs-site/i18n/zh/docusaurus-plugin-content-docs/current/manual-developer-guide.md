@@ -130,9 +130,8 @@ TypeScript 实现生成，并由 Go 实现独立验证。在 `web/` 下用
 `git-remote-igit` 及 `checksums.txt`。发布工作流要求 Go vet/测试与 race
 测试、Web API/类型/构建测试、固定 `solc 0.8.24` 编译、Foundry 套件测试、
 已检入 ABI 与工件一致性、不可变 profile 守卫，以及确定性资产校验和。
-公开 CLI/Web profile 守卫有意识地要求 `SuiteDirectory` **为空**，直到一次
-单独评审过的切换同时更改两个 profile——完整证据清单见
-[发布与切换](release.md)。
+CLI 门禁检查内置 `SuiteDirectory` 地址为空。Web 门禁检查 v4 BYOS 与
+v3 IPFS 的测试网允许名单。切换证据要求见[发布与切换](release.md)。
 
 ## 参与文档工作
 

@@ -14,6 +14,8 @@ here, add it here first, then use the table's wording everywhere.**
 | 套件（Suite） | Suite | 不可升级的 Injective EVM 合约套件；代码标识符与地址中保留 "Suite"。 |
 | Suite v3（v3 套件） | Suite v3 | 旧路径：IPFS/Kubo，按设计冻结。 |
 | Suite v4（v4 套件） | Suite v4 | 存储中立后继（BYOS），suiteVersion 4。生产配置仅支持 Amazon S3 与 Cloudflare R2。 |
+| Suite v5（v5 套件） | Suite v5 | 私有仓库实验套件，suiteVersion 5。 |
+| CypherOS | CypherOS | v5 测试网付款实验使用的 Injective 隐私支付系统。 |
 | BYOS（自带存储） | BYOS (bring-your-own-storage) | 用户自备并管理云存储桶。 |
 | CAS（比较并交换） | CAS | 引用更新的并发守卫。 |
 | manifest 模式（manifest schema） | manifest schema | 版本化的 canonical JSON pack 清单；schema 1 已冻结，schema 2 = 增量 pack（ADR 0005）。 |
@@ -53,4 +55,4 @@ Provider ID 为建议值，实现以代码为准。**六家均为 roadmap 候选
 |---|---|
 | 六家中国大陆厂商只能写 "roadmap 候选" | 任何一家写 "supported / 已支持 / 已接入" |
 | "生产配置仅 Amazon S3 与 Cloudflare R2" | 把其他厂商表述为可用 |
-| "审批前 SuiteDirectory 保持为空" | 把测试地址当正式地址 |
+| CLI 内置 Directory 为空，Web 在 Injective 测试网列出 v4 和 v3 | 把测试网地址当主网地址 |

@@ -26,9 +26,9 @@ NOT PROVEN：真实 AWS S3 canary、剩余真实层残留项、扩展的 v4 感�
 覆盖 Solidity 测试、干净的 Linux/Windows Git E2E、Web 回执、安全评审与
 最终性运行手册。
 
-真实测试网部署、Blockscout、空状态激活与固定区块 Suite 证据现已存在于
-本地证据目录。公开的 SuiteDirectory profile 在其余通用证据集评审通过之前
-保持为空。与提交绑定的 P0 源码/CI 结果另行记录在
+历史 v3 测试网部署、Blockscout、空状态激活与固定区块 Suite 证据保留在本地
+证据目录。CLI 内置发布 profile 的 Directory 地址为空。Web 测试网 profile
+列有 v4 BYOS 和 v3 IPFS。与提交绑定的 P0 源码/CI 结果另行记录在
 [P0 证据记录](p0-evidence.md)；它们不满足部署、钱包、最终性或切换验收。
 
 当前证据 schema 仅覆盖 IPFS 承载的 v3 切换，不含 AWS S3 / R2 支持的证据。
@@ -59,6 +59,13 @@ v4 合约/ABI/Go/Web 解码器；一个经绑定验证的已部署测试网后�
 - 保留独立的安全、治理、最终性、审批与校验和门禁。当前 v3 门禁的 PASS
   不能批准后继发布。
 
-各层退出条件详见 [S01–S07](backlog.md)、[BYOS 实施规格](storage-byos.md)
+各层退出条件详见 [S01–S08](backlog.md)、[BYOS 实施规格](storage-byos.md)
 与[路线图](delivery-roadmap.md)。托管 broker、私有仓库、强制双副本与自动
 清理不是首期证据要求。
+
+## Suite v5 实验
+
+[Suite v5 · CypherOS](suite-v5-cypheros.md)记录本地合约、Git 和 Web 验收
+及真实测试网最终确认的付款回执。这些回执用于核对 CypherOS 池转账。
+公开 v5 部署需要自己的 Directory 激活和固定区块绑定证据，以及真实私有
+S3/R2 和授权验收。

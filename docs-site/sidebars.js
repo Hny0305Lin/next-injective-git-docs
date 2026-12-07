@@ -47,6 +47,7 @@ const sidebars = {
       label: 'Status',
       items: [
         { type: 'doc', id: 'project-status', label: 'Project Status' },
+        { type: 'doc', id: 'suite-v5-cypheros', label: 'Suite v5 · CypherOS' },
         { type: 'doc', id: 'backlog', label: 'Backlog' },
         { type: 'doc', id: 'open-questions', label: 'Open Decisions' },
         { type: 'doc', id: 'delivery-roadmap', label: 'Delivery Roadmap' },
@@ -100,7 +101,7 @@ const sidebars = {
       items: [
         { type: 'doc', id: 'evm-v2-migration', label: 'EVM v2 Migration Guide' },
         { type: 'doc', id: 'target-topology-migration', label: 'Target Topology Migration' },
-        { type: 'doc', id: 'a11-storage-indexer-v2', label: 'A11 Storage Indexer v2' },
+        { type: 'doc', id: 'a11-storage-indexer-v2', label: 'A11 Storage Indexer v2 (historical)' },
         { type: 'doc', id: 'evm-v2-repo-identity', label: 'EVM v2 Repo Identity' },
         { type: 'doc', id: 'reconciliation-baseline-2026-09-12', label: 'Reconciliation Baseline (2026-09-12)' },
         { type: 'doc', id: 'p0-evidence', label: 'P0 Evidence' },

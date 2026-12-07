@@ -36,10 +36,10 @@ non-liability evidence; it does not require V1 migration artifacts. Common
 required files still cover Solidity tests, clean Linux/Windows Git E2E, Web
 receipts, security review, and the finality runbook.
 
-Real testnet deployment, Blockscout, fresh-empty activation, and fixed-block
-Suite evidence now exists under the local evidence directory. The public
-SuiteDirectory profile remains empty until the remaining common evidence set is
-reviewed and passes. Commit-bound P0 source/CI results are tracked separately in
+Historical v3 testnet deployment, Blockscout, fresh-empty activation, and
+fixed-block Suite evidence is retained in the local evidence directory. The
+CLI release profile has an empty Directory address. The Web testnet profile
+lists v4 BYOS and v3 IPFS. Commit-bound P0 source/CI results are tracked separately in
 [P0 Evidence Record](p0-evidence.md); they do not satisfy deployment, wallet,
 finality, or cutover acceptance.
 
@@ -74,7 +74,15 @@ with verified public GET/CORS. Still required before successor publication:
 - Retain independent security, governance, finality, approval and checksum
   gates. A PASS from the current v3 gate cannot approve successor publication.
 
-Detailed layer exits are in [S01–S07](backlog.md), the
+Detailed layer exits are in [S01–S08](backlog.md), the
 [BYOS specification](storage-byos.md) and [roadmap](delivery-roadmap.md).
 Managed brokers, private repositories, compulsory dual copies and automatic
 cleanup are not first-release evidence requirements.
+
+## Suite v5 experiment
+
+[Suite v5 · CypherOS](suite-v5-cypheros.md) records local contract, Git and
+Web acceptance and finalized testnet payment receipts. These pool receipts
+cover CypherOS transfers. Public v5 deployment requires its own Directory
+activation and fixed-block binding evidence, plus real private S3/R2 and
+authorization acceptance.

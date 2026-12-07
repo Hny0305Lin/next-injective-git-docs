@@ -1,17 +1,22 @@
 # Project status: reconciled evidence entry
 
-Current status (2026-10-05): **Suite v4 (BYOS) delivered.** The successor
-suite (`contracts/evm-v4-byos`, suiteVersion 4) is deployed and active on
-Injective testnet (Directory `0xf987396475d0a4c96b722e993a95d8720a6292ad`,
-evidence `local-only/successor-deploy/deployment5.json`); CLI and Web dispatch
-by on-chain suite version (v3 → IPFS legacy, v4 → verified BYOS path); a real
-Cloudflare R2 end-to-end Git flow (push/clone/fetch/ls-remote/tag/ref-delete/
-tombstone rebuild, anonymous public GET+CORS, no Kubo/WSL2/`injectived`) and
-Web repository browsing are working. BYOS cloud providers are limited to
-AWS S3 and Cloudflare R2. Still open: real AWS S3 canary, real force-push/
-concurrency races, Blockscout verification, Foundry gates (R04), successor
-publication evidence, security review, and mainnet approval — see
-[backlog](backlog.md) 2026-10-04/05 sections and
+Current status (2026-12-07): **Suite v5 · CypherOS has passed local private Git
+acceptance and scoped real testnet payment experiments.** The standalone
+experiment is on product `dev` at `7b9eb29`. Mode 1 passed local contract,
+native Git and Web checks. On Injective testnet, real CypherOS transfers covered
+a fixed Release purchase and private sponsorship. Public v5 Directory
+deployment, real private S3/R2 integration, and release acceptance are
+**NOT PROVEN**. See [Suite v5 scope and records](suite-v5-cypheros.md).
+
+**Suite v4 (BYOS) is delivered within testnet scope.** The active Injective
+testnet Directory is `0xf987396475d0a4c96b722e993a95d8720a6292ad`. Real
+Cloudflare R2 Git flows and Web browsing passed, including the S08
+incremental push with manifest schema 2. The Web testnet profile lists v4
+and v3. The CLI's built-in release profile leaves the Directory empty.
+The real AWS S3 canary, real force-push and concurrency races, Blockscout
+verification, Foundry release gates (R04), successor publication evidence,
+security review and mainnet approval remain open. See the [backlog](backlog.md),
+[ADR 0005](adr/0005-incremental-packs-via-manifest-schema-2.md) and
 [suite version compatibility](suite-version-compatibility.md).
 
 以下为 2026-09-13 审计的摘要入口（历史快照，反映当时的检查结果）。
@@ -19,10 +24,8 @@ publication evidence, security review, and mainnet approval — see
 复核日期：2026-09-13（Asia/Shanghai）；基线文件名按任务指定保留 2026-09-12。
 源码：`dev` / `0ba06f436558f12d97625b393767440cdd0f9862`。
 
-当前事实只以 [唯一事实基线](reconciliation-baseline-2026-09-12.md) 为准；本页是入口或摘要，不是另一份验收报告。
+[事实基线](reconciliation-baseline-2026-09-12.md)保存了本次历史审计的证据与状态定义。
 状态限定为 PASS、FAIL、BLOCKED、NOT PROVEN、HISTORICAL，定义和原始命令输出见基线。
-
-The single current source of status is the linked baseline. Local checks, live read-only RPC, historical deployment evidence, and unproven product acceptance are explicitly separated.
 
 | 核对对象 | 状态 | 已证实的范围 / 剩余问题 |
 |---|---|---|
@@ -42,7 +45,7 @@ The single current source of status is the linked baseline. Local checks, live r
 
 IPFS + EVM + CLI 完整闭环尚未验证。未取得可复现的全项目 91% coverage 证据；撤销该数字作为当前指标的效力。
 
-公开内置 CLI/Web profile 的 Directory 为空；Web `loadConfig()` 在本地 origin 会使用 `0xf8844F90887731FFd607E1f59e39a3918F6eAb35`，并可载入已有 localStorage Suite 设置，因此“所有路径都为空”不成立。该地址不是本轮核对的 Directory，本轮未查询它。
+2026-09-13 审计时，公开内置 CLI/Web profile 的 Directory 为空；Web `loadConfig()` 在本地 origin 会使用 `0xf8844F90887731FFd607E1f59e39a3918F6eAb35`，并可载入已有 localStorage Suite 设置，因此“所有路径都为空”不成立。该地址不是本轮核对的 Directory，本轮未查询它。
 
 ## Confirmed First-Release Scope (2026-09-13, Not New Acceptance Evidence)
 
@@ -63,7 +66,7 @@ Git flows PASS, Web reads working (see [backlog](backlog.md)). Still NOT
 PROVEN: the real AWS S3 canary, remaining real-layer residuals, successor
 publication evidence, security review, and mainnet acceptance.
 See [ADR 0004](adr/0004-mainnet-storage-neutral-successor-and-byos-scope.md),
-[implementation specification](storage-byos.md), [S01–S07 backlog](backlog.md),
+[implementation specification](storage-byos.md), [S01–S08 backlog](backlog.md),
 and [suite version compatibility](suite-version-compatibility.md).
 
 以下文件保留原样并统一标记为：**“历史迁移草稿/未对齐报告，不作为当前项目状态依据。”**
@@ -72,9 +75,9 @@ and [suite version compatibility](suite-version-compatibility.md).
 - docs/a11-storage-indexer-v2.md、docs/PRIORITY-MAPPING.md。
 - docs/evm-v2-handoff.md、docs/liveagent-evm-v2-context.md、docs/project-knowledge-base-zh.md 中的旧状态快照属于 HISTORICAL；架构描述需按当前代码逐条引用。
 
-旧文档中的 P1.1/P1.2/P1.3 分别被用于“operator/部署/激活”和“Moderation/索引/ABI”两套含义，不能互换。旧问题使用 R01–R08；新增存储任务使用 S01–S07。
+旧文档中的 P1.1/P1.2/P1.3 分别被用于“operator/部署/激活”和“Moderation/索引/ABI”两套含义，不能互换。旧问题使用 R01–R08；新增存储任务使用 S01–S08。
 
-Current acceptance is NOT PROVEN. Foundry, native Kubo, and the standard CLI configuration path are BLOCKED in this environment. Real transactions and production deployment are outside this audit authorization. See [the independent follow-up task list](backlog.md).
+The September 2026 audit recorded Foundry, native Kubo and the standard CLI configuration path as BLOCKED in that environment. See the [backlog](backlog.md) for scope-specific follow-up.
 
 
 ---

@@ -1,5 +1,12 @@
 # Delivery Roadmap
 
+2026-12-07 delivery update: [Suite v5 · CypherOS](suite-v5-cypheros.md) is
+available as a standalone experiment on product `dev`. Mode 1 private Git
+passed local contract, native Git and Web acceptance. Real CypherOS testnet
+payments passed for a fixed Release and private sponsorship. Next is public
+v5 testnet deployment and end-to-end authorization against real private S3/R2.
+P4 retains its v4 testnet scope, and Z0 remains the separate repository
+membership-proof milestone.
 
 2026-10-05 delivery update: Suite v4 (BYOS) is delivered. S01–S06 are recorded
 in [backlog](backlog.md) — successor suite deployed and active on Injective
@@ -8,14 +15,16 @@ dispatch, real Cloudflare R2 end-to-end Git flows and Web reads PASS without
 Kubo/WSL2/`injectived`. Remaining NOT PROVEN: real AWS S3 canary, force-push
 stale/concurrent real-world races, Blockscout verification, Foundry gates
 (R04), successor publication evidence, security review, and mainnet approval.
+S08 incremental packs also passed a real v4/R2 incremental push using
+[manifest schema 2](adr/0005-incremental-packs-via-manifest-schema-2.md).
 
 - Product acceptance status: NOT PROVEN; this document is an execution plan
 - Initial assessment: 2026-08-15
 - Scope update: 2026-09-13 (Asia/Shanghai), user-confirmed AWS S3 / R2 BYOS
-- Current fact baseline: [2026-09-13 audit](reconciliation-baseline-2026-09-12.md), source `0ba06f436558f12d97625b393767440cdd0f9862`
+- Historical audit baseline: [2026-09-13 audit](reconciliation-baseline-2026-09-12.md), source `0ba06f436558f12d97625b393767440cdd0f9862`
 - Historical Suite evidence anchor: `4fd6a07ad2f45eb4b0b09b58eeed1621ddc8f986` (HISTORICAL, not current product approval)
 - Mainnet target: Storage-neutral successor with user-owned AWS S3 / R2 buckets
-- Public built-in Directory profiles remain empty; local Web overrides are documented in the baseline
+- The CLI release profile has an empty Directory. The Web testnet profile lists v4 BYOS and v3 IPFS.
 - Quick overview: See [Project Status](project-status.md) for a high-level summary
 
 > [!IMPORTANT]
@@ -69,7 +78,8 @@ current deployment approval. The existing R01–R08 findings remain unchanged.
 | Existing v3 deployment/activation evidence | HISTORICAL | Keep explicit legacy testnet compatibility; not successor evidence |
 | Real IPFS/replication/Git/write-transaction E2E | NOT PROVEN | Requires corresponding resources, fixes and explicit write scope |
 | AWS S3 / R2 BYOS and successor | DELIVERED (testnet scope) | Suite v4 deployed on testnet with version-dispatching CLI/Web; real R2 E2E PASS; finish the real AWS canary and publication/mainnet evidence before any public profile switch |
-| Private repositories, other providers and ZKP product integration | NOT PROVEN | Separate future scope, not first-release BYOS gates |
+| Suite v5 private repositories and CypherOS payments | PASS (local private Git and scoped testnet payment) | Activate the public v5 testnet Directory and verify real private S3/R2 delivery and release gates. See [Suite v5](suite-v5-cypheros.md). |
+| Additional providers and repository-membership ZKP | NOT PROVEN | Independent work outside first-release BYOS gates |
 | Mainnet | NOT PROVEN | Direct successor target; no IPFS-only v3 mainnet intermediate release |
 
 The earlier [P0 evidence record](p0-evidence.md) describes a historical
@@ -78,7 +88,7 @@ findings or substitute for current Windows/Linux release-asset acceptance.
 See [Project Status](project-status.md) for the fact summary and
 [ADR 0004](adr/0004-mainnet-storage-neutral-successor-and-byos-scope.md) for
 product choices. Do not reuse ambiguous old P1 subtask numbers for R01–R08
-repairs or S01–S07 storage tasks.
+repairs or S01–S08 storage tasks.
 
 ## Non-Negotiable Guardrails
 
@@ -147,6 +157,7 @@ resource delays do not block independent local work.
 | P3 | S01–S02 manifest and verified packstore | PASS (2026-09-13) | Go/TS canonical vectors, streaming and verification tests; explicit legacy boundary — recorded in [BYOS section 9](storage-byos.md) |
 | P4 | S03–S06 AWS/R2 and successor | DELIVERED (testnet scope) | Local adapters/protocol/clients delivered; testnet successor + real R2 E2E PASS; finish real AWS canary and publication evidence |
 | P5 | S07 optional historical import | NOT PROVEN | Only for approved import scope: byte-preserving mapping, reachability and rollback evidence |
+| Suite v5 | Private Git and CypherOS payments | PASS (local and scoped testnet payment) | Public testnet Directory, live private S3/R2 authorization, and reviewed release evidence |
 | Z0 | Isolated ZKP experiment | NOT PROVEN | Independent reviewed experiment; not a BYOS prerequisite |
 | M0 | First mainnet successor | NOT PROVEN | P4/P2 and scope-appropriate import evidence, finality, governance, security and approval |
 
@@ -492,7 +503,7 @@ The canonical evidence file set is defined in
 
 | Risk | Required control |
 |---|---|
-| Source readiness is mistaken for availability | Empty public profiles and evidence-gated release checks |
+| Source readiness is mistaken for availability | Evidence-gated profile changes and separate source, testnet and release results |
 | Immediate second immutable migration | Keep v3 explicit/legacy; first mainnet directly targets the confirmed successor |
 | Windows line-ending hash drift | Attribute-pinned LF plus Windows artifact gate |
 | Locale-dependent behavior tests | Stable typed errors; translation tests remain separate |

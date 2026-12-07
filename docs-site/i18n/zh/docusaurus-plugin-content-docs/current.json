@@ -115,6 +115,10 @@
     "message": "项目状态",
     "description": "The label for the doc item 'Project Status' in sidebar 'docs', linking to the doc project-status"
   },
+  "sidebar.docs.doc.Suite v5 · CypherOS": {
+    "message": "Suite v5 · CypherOS 实验",
+    "description": "The label for the Suite v5 experiment in the docs sidebar"
+  },
   "sidebar.docs.doc.Backlog": {
     "message": "待办",
     "description": "The label for the doc item 'Backlog' in sidebar 'docs', linking to the doc backlog"
@@ -203,9 +207,9 @@
     "message": "目标拓扑迁移",
     "description": "The label for the doc item 'Target Topology Migration' in sidebar 'docs', linking to the doc target-topology-migration"
   },
-  "sidebar.docs.doc.A11 Storage Indexer v2": {
-    "message": "A11 存储索引器 v2",
-    "description": "The label for the doc item 'A11 Storage Indexer v2' in sidebar 'docs', linking to the doc a11-storage-indexer-v2"
+  "sidebar.docs.doc.A11 Storage Indexer v2 (historical)": {
+    "message": "A11 存储索引器 v2（历史）",
+    "description": "The label for the historical A11 storage indexer migration"
   },
   "sidebar.docs.doc.EVM v2 Repo Identity": {
     "message": "EVM v2 仓库身份",

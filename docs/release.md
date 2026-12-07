@@ -6,8 +6,14 @@ Windows plus `checksums.txt`. They do not build or publish archived V1 code.
 The release workflow requires Go vet/tests, race tests, Web API/type/build
 tests, fixed `solc 0.8.24` compilation, Foundry Suite tests, checked ABI and
 artifact parity, immutable profile guards, and deterministic asset checksums.
-The public CLI/Web profile guards intentionally require an empty
-`SuiteDirectory` until a separately reviewed cutover changes both profiles.
+The CLI release profile ships with an empty `SuiteDirectory`. The Web
+testnet profile has an allowlist containing Suite v4 BYOS and Suite v3 IPFS.
+Changes to either profile require approved deployment and cutover evidence.
+
+[Suite v5 · CypherOS](suite-v5-cypheros.md) is a standalone experiment on
+`dev`. The tagged workflow builds the root CLI and Web paths. Public v5
+Directory deployment, real private S3/R2 integration and v5 release checks
+remain NOT PROVEN.
 
 ## Deployment Evidence
 
@@ -66,10 +72,10 @@ other self-hosted/S3-compatible provider, managed broker, private-repository
 encryption or mandatory dual replica is required. AWS/R2 Git operation must
 work without Kubo or iGit IPFS services.
 
-Successor (Suite v4) publication remains **NOT PROVEN**. The v4 contracts,
-ABI/clients, testnet deployment, and a real R2 end-to-end Git flow are
-delivered, but publishing a successor public profile still requires: the real
-AWS S3 canary and remaining real-layer residuals, both providers' real
+Suite v4 release acceptance and mainnet cutover remain **NOT PROVEN**.
+The v4 contracts, ABI/clients, testnet deployment and real R2 end-to-end Git
+flow are delivered. The Web testnet profile lists v4. Remaining release
+requirements include a real AWS S3 canary, both providers' real
 integrity and public-read acceptance on the release commit, native
 Windows/Linux no-Kubo Git E2E, finality, independent security review, and an
 extended v4-aware release gate with explicit approval. Do not weaken v3

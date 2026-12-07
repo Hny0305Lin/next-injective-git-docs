@@ -77,17 +77,17 @@ suites**, never upgrades.
 
 ## The verification chain
 
-Ordinary clients (CLI, `git-remote-igit`, web) trust exactly one configured
-`SuiteDirectory` address and verify before any read or write:
+On the supported v3/v4 paths, each CLI, `git-remote-igit` or Web repository
+operation verifies its `SuiteDirectory`:
 
 1. The RPC `eth_chainId` matches the configured profile (testnet `1439`,
    mainnet-planned `1776`).
 2. The Directory has code at a pinned block tag — every subsequent read uses
    that same tag, one consistent snapshot.
 3. `state == Active` (`1`).
-4. `suiteVersion()` is a known version — **3 or 4**; v5+ passes verification
-   but reads through the latest known ABI with a warning; anything older than
-   3 is rejected because no EVM read path exists.
+4. `suiteVersion()` selects **3 or 4**. The standard Web app may try v4 ABI
+   reads for other versions and mark them untested. The [v5 experiment](suite-v5-cypheros.md)
+   verifies its own Directory and RepositoryCore through a dedicated client.
 5. The contract's `configuredChainId` equals the live chain ID.
 6. `registeredModuleCount == 7`; the coordinator address is valid and its
    runtime code hash matches the recorded `bootstrapCoordinatorCodeHash`.
@@ -273,12 +273,12 @@ in listings and on the web repository page.
 
 | Suite | Testnet SuiteDirectory | Status |
 |---|---|---|
-| v4 (BYOS successor) | `0xf987396475d0a4c96b722e993a95d8720a6292ad` | Deployed and active; not yet a published public profile |
-| v3 (IPFS) | `0xf8844F90887731FFd607E1f59e39a3918F6eAb35` | Deployed and active; frozen path |
+| v4 (BYOS successor) | `0xf987396475d0a4c96b722e993a95d8720a6292ad` | Active, listed in the Web testnet profile |
+| v3 (IPFS) | `0xf8844F90887731FFd607E1f59e39a3918F6eAb35` | Active, listed in the Web testnet profile |
+| v5 (experimental) | Pending public testnet deployment | Local Anvil acceptance and independent CypherOS payment experiments |
 
-Published network profiles keep `SuiteDirectory` **empty** until approved
-cutover evidence exists; configuring an address is always the user's explicit
-local choice, and a test address must never be described as an official one.
+The CLI release profile ships with an empty Directory address. The Web testnet
+profile lists v4 and v3 and uses the first enabled Directory for creation.
 
 ## Status boundaries
 

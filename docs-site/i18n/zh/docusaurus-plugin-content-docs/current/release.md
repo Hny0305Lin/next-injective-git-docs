@@ -5,8 +5,13 @@
 
 发布 workflow 要求：Go vet/测试、race 测试、Web API/类型/构建测试、固定
 `solc 0.8.24` 编译、Foundry 套件测试、已校验 ABI 与工件一致性、不可变
-profile 守卫、以及确定性资产校验和。公开 CLI/Web 的 profile 守卫有意要求
-`SuiteDirectory` 保持为空，直到一次单独评审的切换同时更新两个 profile。
+profile 守卫、以及确定性资产校验和。CLI 内置发布 profile 的 `SuiteDirectory`
+为空。Web 测试网 profile 的允许名单包含 Suite v4 BYOS 和 Suite v3 IPFS。
+修改任一 profile 须有已批准的部署与切换证据。
+
+[Suite v5 · CypherOS](suite-v5-cypheros.md) 是 `dev` 上的独立实验。标签发布工作流
+构建根目录的 CLI 与 Web 路径。公开 v5 Directory 部署、真实私有 S3/R2 联调与
+v5 发布检查仍为 NOT PROVEN。
 
 ## 部署证据
 
@@ -55,9 +60,9 @@ fixture 输出与源码就绪永远不能证明一次部署。除非该门禁与
 的云费用。不要求 MinIO 或其他自建/S3 兼容 provider、托管 broker、私有仓库
 加密或强制双副本。AWS/R2 的 Git 操作必须脱离 Kubo 与 iGit IPFS 服务可用。
 
-后继（Suite v4）发布仍为 **NOT PROVEN**。v4 合约、ABI/客户端、测试网部署
-与真实 R2 端到端 Git 流程均已交付，但发布后继公开 profile 仍需：真实 AWS
-S3 canary 与剩余真实层残留项、两家 provider 在发布提交上的真实完整性与
+Suite v4 的发布验收与主网切换仍为 **NOT PROVEN**。v4 合约、ABI/客户端、
+测试网部署与真实 R2 端到端 Git 流程均已交付，Web 测试网 profile 已列出 v4。
+剩余发布要求包括真实 AWS S3 canary、两家 provider 在发布提交上的真实完整性与
 公开读验收、原生 Windows/Linux 无 Kubo Git E2E、最终性、独立安全评审，
 以及带显式审批的扩展 v4 感知发布门禁。不得弱化 v3 检查或重写历史证据。
 既有 v3 历史的导入取决于单独立项；全新后继不需要虚构的迁移回执或 V1 导入。

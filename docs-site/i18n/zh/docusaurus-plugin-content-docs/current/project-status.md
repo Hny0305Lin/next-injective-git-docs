@@ -1,23 +1,24 @@
 # 项目状态：事实核对入口
 
-当前状态（2026-10-05）：**Suite v4（BYOS）已交付。** successor 套件
-（`contracts/evm-v4-byos`，suiteVersion 4）已部署并激活于 Injective 测试网
-（Directory `0xf987396475d0a4c96b722e993a95d8720a6292ad`，证据
-`local-only/successor-deploy/deployment5.json`）；CLI/Web 按链上套件版本分派
-（v3 → legacy IPFS，v4 → 验证式 BYOS 路径）；真实 Cloudflare R2 端到端 Git 流程
-（push/clone/fetch/ls-remote/tag/删除 ref/tombstone 重建，匿名公开 GET+CORS，
-全程无 Kubo/WSL2/injectived）与 Web 仓库浏览已可用。BYOS 云 provider 仅限
-AWS S3 与 Cloudflare R2。仍未完成：真实 AWS S3 canary、真实 force-push/并发竞争、
-Blockscout 验证、Foundry 门禁（R04）、successor 公开发布证据、安全审查与主网批准——
-见 [backlog](backlog.md) 2026-10-04/05 各节与
-[套件版本兼容矩阵](suite-version-compatibility.md)。
+当前状态（2026-12-07）：**Suite v5 · CypherOS 已通过本地私有 Git 验收和限定范围的
+真实测试网付款实验。** 独立实验已进入产品仓库 `dev` 的 `7b9eb29`。模式 1 通过
+本地合约、原生 Git 和 Web 检查。Injective 测试网的真实 CypherOS 转账覆盖固定
+Release 购买和私密赞赏。公开 v5 Directory 部署、真实私有 S3/R2 联调与发布验收
+仍为 **NOT PROVEN**。见 [Suite v5 范围与记录](suite-v5-cypheros.md)。
+
+**Suite v4（BYOS）已在测试网范围交付。** Injective 测试网已激活的 Directory 为
+`0xf987396475d0a4c96b722e993a95d8720a6292ad`。真实 Cloudflare R2 Git 流程与 Web
+浏览已通过，包括使用 manifest schema 2 的 S08 增量推送。Web 测试网 profile 列出
+v4 和 v3，CLI 的内置发布 profile 地址仍为空。真实 AWS S3 canary、真实 force-push
+与并发竞争、Blockscout 验证、Foundry 发布门禁（R04）、后继公开发布证据、安全审查
+和主网审批仍未完成。见[待办](backlog.md)、[ADR 0005](adr/0005-incremental-packs-via-manifest-schema-2.md)和[套件版本兼容矩阵](suite-version-compatibility.md)。
 
 以下为 2026-09-13 审计的摘要入口（历史快照，反映当时的检查结果）。
 
 复核日期：2026-09-13（Asia/Shanghai）；基线文件名按任务指定保留 2026-09-12。
 源码：`dev` / `0ba06f436558f12d97625b393767440cdd0f9862`。
 
-当前事实只以 [唯一事实基线](reconciliation-baseline-2026-09-12.md) 为准；本页是入口或摘要，不是另一份验收报告。
+[事实基线](reconciliation-baseline-2026-09-12.md)保存了本次历史审计的证据与状态定义。
 状态限定为 PASS、FAIL、BLOCKED、NOT PROVEN、HISTORICAL，定义和原始命令输出见基线。
 
 | 核对对象 | 状态 | 已证实的范围 / 剩余问题 |
@@ -38,7 +39,7 @@ Blockscout 验证、Foundry 门禁（R04）、successor 公开发布证据、安
 
 IPFS + EVM + CLI 完整闭环尚未验证。未取得可复现的全项目 91% coverage 证据；撤销该数字作为当前指标的效力。
 
-公开内置 CLI/Web profile 的 Directory 为空；Web `loadConfig()` 在本地 origin 会使用 `0xf8844F90887731FFd607E1f59e39a3918F6eAb35`，并可载入已有 localStorage Suite 设置，因此“所有路径都为空”不成立。该地址不是本轮核对的 Directory，本轮未查询它。
+2026-09-13 审计时，公开内置 CLI/Web profile 的 Directory 为空；Web `loadConfig()` 在本地 origin 会使用 `0xf8844F90887731FFd607E1f59e39a3918F6eAb35`，并可载入已有 localStorage Suite 设置，因此“所有路径都为空”不成立。该地址不是本轮核对的 Directory，本轮未查询它。
 
 ## 已确认的首期方向（2026-09-13，不是新增验收结果）
 
@@ -52,7 +53,7 @@ IPFS + EVM + CLI 完整闭环尚未验证。未取得可复现的全项目 91% c
 真实 R2 端到端 Git 流程 PASS，Web 读取可用（见 [backlog](backlog.md)）。仍为 NOT PROVEN 的项：
 真实 AWS S3 canary、真实层遗留项、successor 公开发布证据、安全审查与主网验收。
 见 [ADR 0004](adr/0004-mainnet-storage-neutral-successor-and-byos-scope.md)、[实施规格](storage-byos.md)、
-[S01–S07 待办](backlog.md) 和 [套件版本兼容矩阵](suite-version-compatibility.md)。
+[S01–S08 待办](backlog.md) 和 [套件版本兼容矩阵](suite-version-compatibility.md)。
 
 以下文件保留原样并统一标记为：**“历史迁移草稿/未对齐报告，不作为当前项目状态依据。”**
 
@@ -60,7 +61,7 @@ IPFS + EVM + CLI 完整闭环尚未验证。未取得可复现的全项目 91% c
 - docs/a11-storage-indexer-v2.md、docs/PRIORITY-MAPPING.md。
 - docs/evm-v2-handoff.md、docs/liveagent-evm-v2-context.md、docs/project-knowledge-base-zh.md 中的旧状态快照属于 HISTORICAL；架构描述需按当前代码逐条引用。
 
-旧文档中的 P1.1/P1.2/P1.3 分别被用于“operator/部署/激活”和“Moderation/索引/ABI”两套含义，不能互换。旧问题使用 R01–R08；新增存储任务使用 S01–S07。
+旧文档中的 P1.1/P1.2/P1.3 分别被用于“operator/部署/激活”和“Moderation/索引/ABI”两套含义，不能互换。旧问题使用 R01–R08；新增存储任务使用 S01–S08。
 
 后续工作见 [重新开始的待办清单](backlog.md)。本轮只修改文档；原有未提交内容完整保留在下方历史区，不能作为当前状态。
 

@@ -65,16 +65,17 @@ owner 或治理角色。
 
 ## 验证链
 
-普通客户端（CLI、`git-remote-igit`、Web）只信任一个已配置的
-`SuiteDirectory` 地址，并在任何读或写之前验证：
+在受支持的 v3/v4 路径上，CLI、`git-remote-igit` 和 Web 的每次仓库操作均验证
+其 `SuiteDirectory`：
 
 1. RPC `eth_chainId` 与所配置 profile 一致（测试网 `1439`，规划中的主网
    `1776`）。
 2. Directory 在一个钉住的区块标签上有代码——随后所有读取都使用同一标签，
    一致快照。
 3. `state == Active`（`1`）。
-4. `suiteVersion()` 是已知版本——**3 或 4**；v5+ 能通过验证，但以最新已知
-   ABI 读取并给出警告；早于 3 的版本被拒绝，因为不存在 EVM 读取路径。
+4. `suiteVersion()` 选择 **3 或 4**。常规 Web 对其他版本可尝试使用 v4 ABI 读取，
+   并标为未经测试。[v5 实验](suite-v5-cypheros.md)由专用客户端验证其 Directory
+   与 RepositoryCore。
 5. 合约内的 `configuredChainId` 等于当前链 ID。
 6. `registeredModuleCount == 7`；协调器地址有效且其运行时代码哈希与记录的
    `bootstrapCoordinatorCodeHash` 一致。
@@ -242,11 +243,12 @@ Moderation 模块，且该挂钩无法通过不配置模块来绕过（`_moderat
 
 | 套件 | 测试网 SuiteDirectory | 状态 |
 |---|---|---|
-| v4（BYOS 后继） | `0xf987396475d0a4c96b722e993a95d8720a6292ad` | 已部署并激活；尚未作为公开发布 profile |
-| v3（IPFS） | `0xf8844F90887731FFd607E1f59e39a3918F6eAb35` | 已部署并激活；路径冻结 |
+| v4（BYOS 后继） | `0xf987396475d0a4c96b722e993a95d8720a6292ad` | 已激活，列于 Web 测试网 profile |
+| v3（IPFS） | `0xf8844F90887731FFd607E1f59e39a3918F6eAb35` | 已激活，列于 Web 测试网 profile |
+| v5（实验） | 待公开测试网部署 | 本地 Anvil 验收与独立 CypherOS 付款实验 |
 
-已发布网络 profile 在获批切换证据存在之前保持 `SuiteDirectory` **为空**；
-配置地址永远是用户的显式本地选择，且测试地址绝不可被描述为正式地址。
+CLI 内置发布 profile 的 Directory 地址为空。Web 测试网 profile 列有 v4
+和 v3，新建仓库使用首个启用的 Directory。
 
 ## 状态边界
 

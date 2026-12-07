@@ -173,11 +173,9 @@ The web application lists both addresses; the CLI takes exactly one. Switching
 generations means changing this one value — the reader is then selected
 automatically from the on-chain `suiteVersion()`.
 
-> **Published profiles and empty directories.** The shipped network profiles
-> deliberately leave `SuiteDirectory` empty until real deployment and cutover
-> evidence is approved. Setting an address is your explicit, local choice. Never
-> treat a test address as an official address, and never commit one into a
-> published profile.
+> The CLI ships with an empty `SuiteDirectory` in its built-in release profile.
+> Configure the desired testnet address for your local CLI. The Web testnet
+> profile lists both addresses above.
 
 ### Verify the binding
 

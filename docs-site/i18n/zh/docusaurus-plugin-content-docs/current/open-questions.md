@@ -78,15 +78,15 @@ AWS canary、后继发布证据、主网治理）。见
 
 - 可选双副本、托管公开 profile、provider 故障切换，以及任何平台运营的
   副本/带宽由谁付费。
-- 私有仓库、E2EE、按读取者的密钥分发/吊销、元数据泄漏与私有 Web 访问。
-  独立读取者的选择本身不解决这些问题。
+- [Suite v5](suite-v5-cypheros.md)已有本地私有 Git 和限定范围的测试网付款
+  结果。公开 Directory、真实私有 S3/R2、各部署环境的元数据暴露和独立验款
+  仍需验证。
 - 更多云 provider 或自建服务，各自需要独立的能力/安全验收。
-- 增量 pack 依赖已于 2026-10-05 转入排期工作
-  （[S08](adr/0005-incremental-packs-via-manifest-schema-2.md)，用户
-  决策：在现有 Suite v4 上 manifest schemaVersion 2，不改合约）。更后续：
-  链压实/合并、基于安全清单的孤儿清理、保留/灾备服务承诺。
+- [S08 增量 pack](adr/0005-incremental-packs-via-manifest-schema-2.md)
+  已通过 v4 和真实 R2 的增量推送验收。链压实、基于清单的孤儿清理、保留与灾备
+  仍待推进。
 - ZKP 是保持隔离的测试网实验，还是成为单独评审的后继需求（含根治理、
   setup、verifier/电路审计、隐私与重放/抢跑控制）。
 
 任何 fixture、既有部署或文档勾选项都不能决定这些事项或证明其实现。实际
-退出条件见[路线图](delivery-roadmap.md)与 [S01–S07 backlog](backlog.md)。
+退出条件见[路线图](delivery-roadmap.md)与 [S01–S08 待办](backlog.md)。

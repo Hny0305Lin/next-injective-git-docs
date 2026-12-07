@@ -1,6 +1,6 @@
 # igit 手册 —— 完整的用户与开发者指南
 
-状态：手册主页。适用于当前 `dev` 线。最后更新：2026-10-05。
+状态：手册主页。适用于当前 `dev` 线。最后更新：2026-12-07。
 
 本手册是 Next Injective Git（igit）唯一、自成一体的完整操作说明：这是一个
 Git 托管栈，其控制平面是一套不可升级的 Injective EVM 合约套件，其数据平面
@@ -13,7 +13,8 @@ Git 托管栈，其控制平面是一套不可升级的 Injective EVM 合约套�
 - **开发者与运维**：需要链上合约模型、存储承诺协议、凭据规则、本地构建与
   测试闭环，以及项目确切的证据边界。
 
-每一章都可以独立阅读。每个版本代际都有专属章节，配有具体命令与具体 URL。
+各章可独立阅读。操作指南涵盖常规 v3/v4 客户端和 v1 归档。
+[Suite v5 实验](suite-v5-cypheros.md)另有验收和复跑说明。
 
 ## 本手册的组织方式
 
@@ -33,8 +34,7 @@ Git 托管栈，其控制平面是一套不可升级的 Injective EVM 合约套�
 
 ## 你将遇到的三代版本
 
-igit 有三代并存。它们**不是**同一运行时的不同选项，而是不同的协议代际：
-链上 ref 形态不同、存储路径不同。客户端从不猜测——它从链上读取版本并分派。
+下表列出常规客户端提供的路径。各协议版本有各自的链上 ref 形态与存储路径。
 
 | 代际 | 链上协议 | pack 存储 | 读/写 | 章节 |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ Suite v3（IPFS）和 Suite v4（BYOS）都运行在 Injective EVM 上。客户�
 
 ### 一句话选版本
 
-- **Suite v4 是当前最新路径。** 它是 2026-10-05 交付的存储中立后继。pack
+- **Suite v4 是 Injective 测试网的公开 BYOS 路径。** 它是 2026-10-05 交付的存储中立后继。pack
   上传到你的自有桶，manifest 承诺写入链上，读取端执行完整验证回读。
   → [第 04 章](manual-suite-v4.md)
 - **Suite v3 使用 IPFS。** 协议已经冻结，每个 ref 指向一个或多个
@@ -72,7 +72,7 @@ Suite v3（IPFS）和 Suite v4（BYOS）都运行在 Injective EVM 上。客户�
 同名仓库同时存在于多个代际。这正是 Web 应用接受 `?suite=` 参数的原因——
 它表达的是读者指的是*哪个代际的同名副本*：
 
-- 最新 EVM，Suite v4（BYOS）：
+- Suite v4（BYOS）：
   `https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=4`
 - 较早 EVM，Suite v3（IPFS）：
   `https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=3`
@@ -86,9 +86,8 @@ Suite v3（IPFS）和 Suite v4（BYOS）都运行在 Injective EVM 上。客户�
 
 ## 信任根在哪里
 
-普通客户端——CLI、`git-remote-igit` 与 Web 应用——每个代际只信任**唯一**
-一个已配置的 `SuiteDirectory` 地址。没有代理、没有 diamond、没有
-`delegatecall`、没有隐式回退路径。客户端按顺序验证：
+常规 CLI、`git-remote-igit` 与 Web 的每次仓库操作使用一个已验证的
+`SuiteDirectory`。对于受支持的 v3/v4 路径，客户端会验证：
 
 1. RPC 链 ID 与所配置的 profile 一致；
 2. `suiteVersion()` 是已知版本（3 或 4）；
@@ -100,15 +99,15 @@ Suite v3（IPFS）和 Suite v4（BYOS）都运行在 Injective EVM 上。客户�
 任何一步失败，客户端立即 fail-closed，绝不静默降级。见
 [第 07 章](manual-protocol-contracts.md#验证链)。
 
-测试网 profile 当前按以下顺序列出**两个** SuiteDirectory 地址：
+Web 测试网 profile 按以下顺序列出**两个** SuiteDirectory 地址：
 
 ```text
 0xf987396475d0a4c96b722e993a95d8720a6292ad   # Suite v4（BYOS 后继）
 0xf8844F90887731FFd607E1f59e39a3918F6eAb35   # Suite v3（IPFS）
 ```
 
-**第一个**地址是主读取目标；列表内所有套件的仓库会在列表中合并显示。
-这正是 `?suite=3` 与 `?suite=4` 在同一个仓库 URL 上有意义的原因。
+首个启用的地址用于新建仓库，列表可汇总所有启用的套件，每个仓库使用自己的
+Directory。CLI 每个 profile 配置一个 Directory，内置发布配置的地址为空。
 
 ## 前置条件
 
@@ -150,12 +149,14 @@ Suite v3（IPFS）和 Suite v4（BYOS）都运行在 Injective EVM 上。客户�
 本项目以受限词汇发布状态——`PASS`、`FAIL`、`BLOCKED`、`NOT PROVEN`、
 `HISTORICAL`。这些标签在两种语言中原样使用，不得弱化。特别地：
 
-- Suite v4 在 Injective 测试网、CLI/Web 版本分派、以及真实 Cloudflare R2
-  端到端 Git 流程已**交付**。
-- 真实 AWS S3 canary（金丝雀验证）、Foundry 门禁、后继发布证据、安全审计
-  与主网治理审批仍**未完成**。
-- 已发布网络 profile 中的 `SuiteDirectory` 在真实部署与切换（cutover）证据
-  获批之前刻意保持为空。不得把测试地址当作正式地址。
+- Suite v4 在 Injective 测试网已**交付** CLI/Web 版本分派和真实 Cloudflare R2
+  端到端 Git 流程，包括 manifest schema 2 的增量 pack。见
+  [ADR 0005](adr/0005-incremental-packs-via-manifest-schema-2.md)。
+- 真实 AWS S3 canary（金丝雀验证）、真实 force-push 与并发竞争、Blockscout
+  验证、Foundry 门禁、后继发布证据、安全审计与主网治理审批仍**未完成**。
+- Suite v5 已通过本地私有 Git 验收和限定范围的 CypherOS 测试网付款检查。
+  公开 Directory 部署、真实私有 S3/R2 和发布仍待验收。见
+  [Suite v5 验收](suite-v5-cypheros.md)。
 
 权威记录见 [project status](project-status.md) 与
 [acceptance evidence](acceptance-evidence.md)。

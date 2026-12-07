@@ -1,6 +1,6 @@
 # igit Manual — Complete User and Developer Guide
 
-Status: manual home. Applies to the current `dev` line. Last updated: 2026-10-05.
+Status: manual home. Applies to the current `dev` line. Last updated: 2026-12-07.
 
 This manual is the single, self-contained walkthrough of Next Injective Git
 (igit): a Git hosting stack whose control plane is a non-upgradeable Injective
@@ -15,9 +15,9 @@ It is written for **two audiences at once**:
   storage commitment protocol, the credential rules, the local build and test
   loop, and the exact evidence boundaries of the project.
 
-Every chapter is written so that it can be read independently. Each version
-generation has its own dedicated chapter, with concrete commands and concrete
-URLs.
+Each chapter can be read independently. The walkthroughs cover the standard
+v3/v4 clients and the v1 archive. The [Suite v5 experiment](suite-v5-cypheros.md)
+has its own acceptance and reproduction notes.
 
 ## How this manual is organized
 
@@ -37,10 +37,8 @@ URLs.
 
 ## The three generations you will meet
 
-igit has three coexisting generations. They are **not** alternative runtimes of
-the same thing: they are distinct protocol generations with distinct on-chain
-ref shapes and distinct storage paths. Clients do not guess — they read the
-version from the chain and dispatch.
+The standard clients serve the following paths. Each version has its own
+on-chain ref format and storage path.
 
 | Generation | On-chain protocol | Pack storage | Read/write | Chapter |
 |---|---|---|---|---|
@@ -55,7 +53,7 @@ and use it to select the storage path. See the
 
 ### Version selection in one line each
 
-- **Suite v4 is the current, latest path.** It is the storage-neutral successor
+- **Suite v4 is the public BYOS path on Injective testnet.** It is the storage-neutral successor
   delivered on 2026-10-05. Packs are uploaded to a bucket you own, the manifest
   commitment is written on chain, and the reader verifies a full read-back.
   → [Chapter 04](manual-suite-v4.md)
@@ -95,10 +93,8 @@ and [Chapter 05](manual-suite-v2-v3.md#step-6--browse-the-repository-in-the-web-
 
 ## Where the trust root lives
 
-Ordinary clients — the CLI, `git-remote-igit`, and the web application — trust
-exactly **one** configured `SuiteDirectory` address per generation. There are
-no proxies, no diamonds, no `delegatecall`, and no implicit fallback path. The
-client verifies, in order:
+Each standard CLI, `git-remote-igit` and Web repository operation uses one
+verified `SuiteDirectory`. For the supported v3/v4 paths, the client checks:
 
 1. the RPC chain ID matches the configured profile,
 2. `suiteVersion()` is a known version (3 or 4),
@@ -110,7 +106,7 @@ client verifies, in order:
 If any check fails, the client fails closed. It does not silently downgrade.
 See [Chapter 07](manual-protocol-contracts.md#the-verification-chain).
 
-The testnet profile currently lists **two** SuiteDirectory addresses, in this
+The Web testnet profile lists **two** SuiteDirectory addresses, in this
 order:
 
 ```text
@@ -118,9 +114,9 @@ order:
 0xf8844F90887731FFd607E1f59e39a3918F6eAb35   # Suite v3 (IPFS)
 ```
 
-The **first** address is the primary read target; repositories from all listed
-suites are merged in listings. This is what makes `?suite=3` and `?suite=4`
-meaningful on a single repository URL.
+The first enabled address is the default for new repositories. Listings can
+include all enabled suites, and each repository uses its own Directory. The
+CLI uses one configured Directory per profile and ships with an empty address.
 
 ## Prerequisites
 
@@ -163,13 +159,16 @@ This project publishes status with a bounded vocabulary — `PASS`, `FAIL`,
 `BLOCKED`, `NOT PROVEN`, `HISTORICAL`. Those labels are used unchanged in both
 languages and must not be softened. In particular:
 
-- Suite v4 on Injective testnet, the CLI/Web version dispatch, and real
-  Cloudflare R2 end-to-end Git flows are **delivered**.
-- The real AWS S3 canary, Foundry gates, successor publication evidence,
+- Suite v4 on Injective testnet, the CLI/Web version dispatch, real
+  Cloudflare R2 end-to-end Git flows, and incremental packs (manifest schema
+  2, [ADR 0005](adr/0005-incremental-packs-via-manifest-schema-2.md)) are
+  **delivered**.
+- The real AWS S3 canary, real force-push and concurrency races, Blockscout
+  verification, Foundry gates (R04), successor publication evidence,
   security review, and mainnet governance approval remain **open**.
-- `SuiteDirectory` in published network profiles is intentionally held empty
-  until real deployment and cutover evidence is approved. Do not treat a test
-  address as an official address.
+- Suite v5 passed local private Git and scoped CypherOS testnet payment checks.
+  Its public Directory deployment, real private S3/R2 and release are still
+  pending. See [Suite v5 acceptance](suite-v5-cypheros.md).
 
 See [project status](project-status.md) and
 [acceptance evidence](acceptance-evidence.md) for the authoritative record.

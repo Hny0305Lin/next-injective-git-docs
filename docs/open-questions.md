@@ -85,20 +85,19 @@ protocol.
 
 - Optional dual replicas, managed public profiles, provider failover and who
   pays for any platform-operated copy/bandwidth.
-- Private repositories, E2EE, per-reader key distribution/revocation, metadata
-  leakage and private Web access. The choice of independent readers does not
-  itself solve those problems.
+- [Suite v5](suite-v5-cypheros.md) has local private Git and scoped testnet
+  payment results. Open questions include the public Directory, real private
+  S3/R2, metadata exposure across deployments, and independent payment
+  verification.
 - Additional cloud providers or self-hosted services, each with independent
   capability/security acceptance.
-- Incremental pack dependencies moved to scheduled work on 2026-10-05
-  ([S08](adr/0005-incremental-packs-via-manifest-schema-2.md), user decision:
-  manifest schemaVersion 2 on the existing Suite v4, no contract change).
-  Still later work: chain compaction/merging, safe inventory-based orphan
-  cleanup, retention/disaster-recovery service commitments.
+- [S08 incremental packs](adr/0005-incremental-packs-via-manifest-schema-2.md)
+  passed a real v4/R2 incremental push. Chain compaction, inventory-based
+  orphan cleanup, retention and disaster recovery remain open.
 - Whether ZKP remains an isolated testnet experiment or becomes a separately
   reviewed successor requirement, with root governance, setup, verifier/circuit
   audits, privacy and replay/front-running controls.
 
 No fixture, previous deployment or document checkbox can decide these matters
 or prove their implementation. See [the roadmap](delivery-roadmap.md) and
-[S01–S07 backlog](backlog.md) for actual exit conditions.
+[S01–S08 backlog](backlog.md) for actual exit conditions.

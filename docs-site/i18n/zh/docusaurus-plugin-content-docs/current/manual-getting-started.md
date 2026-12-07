@@ -168,10 +168,8 @@ evm_suite_directory_address = 0xf8844F90887731FFd607E1f59e39a3918F6eAb35
 Web 应用同时列出两个地址；CLI 只取一个。切换代际就是改这一个值——读取端
 随后根据链上 `suiteVersion()` 自动选择。
 
-> **已发布 profile 与空 Directory。** 随版本发布的网络 profile 在真实部署
-> 与切换（cutover）证据获批之前刻意保持 `SuiteDirectory` 为空。设置地址是
-> 你显式的本地选择。绝不把测试地址当作正式地址，也绝不把它提交进已发布
-> profile。
+> CLI 随版本发布的内置 profile 中 `SuiteDirectory` 为空。请为本地 CLI
+> 配置所选套件的测试网地址。Web 测试网 profile 已列出上面的两个地址。
 
 ### 验证绑定
 
