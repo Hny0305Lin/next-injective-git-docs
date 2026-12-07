@@ -680,5 +680,5 @@ $ igit suite info --json | grep '"version"'
 
 - Web 应用 → [第 03 章](manual-web-guide.md)
 - Suite v4 实操 → [第 04 章](manual-suite-v4.md)
-- Suite v2 + v3 实操 → [第 05 章](manual-suite-v2-v3.md)
+- Suite v3（IPFS） 实操 → [第 05 章](manual-suite-v2-v3.md)
 - 存储 profile → [第 08 章](manual-byos-storage.md)

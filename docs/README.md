@@ -7,7 +7,7 @@
 
 | 入口 | 用途 | 状态边界 |
 |---|---|---|
-| [套件版本兼容矩阵](suite-version-compatibility.md) | v1–v5+ 各版本职责、读取路径、CLI/Web 支持范围与前向兼容策略（单一事实来源） | 2026-10-05 生效；v3=IPFS、v4=BYOS(S3/R2) |
+| [套件版本兼容矩阵](suite-version-compatibility.md) | v1–v5+ 各版本职责、读取路径、CLI/Web 支持范围与前向兼容策略（单一事实来源） | 2026-10-05 生效；Suite v3（IPFS）、Suite v4（BYOS，S3/R2） |
 | [事实基线](reconciliation-baseline-2026-09-12.md) | 2026-09-13 审计的状态依据；含命令、文件清单、RPC、冲突表和缺口 | 只按具体检查项赋予状态 |
 | [中文状态入口](project-status-zh.md) / [English status](project-status.md) | 状态摘要 | 不维护第二套完成度 |
 | [后续待办](backlog.md) | R01–R08 旧问题、S01–S07 新存储任务及退出条件 | 计划不代表实现或授权 |
@@ -40,7 +40,7 @@ AWS/R2 路径不依赖 Kubo 或 iGit IPFS 服务；现有 v3 仍是独立 legacy
 真实 R2 端到端 Git 流程与 Web 浏览可用（详见 [backlog](backlog.md) 2026-10-04/05 小节）。
 正常修改生成新 pack/manifest/ref，而不是覆盖既有摘要 key。
 
-`D:/inj/next-injective-git/cli/README.md` 和 `D:/inj/next-injective-git/web/README.md` 文件不存在，旧入口不再作为有效文档链接。目录源码请直接查看 [CLI](../cli/)、[Web](../web/) 和 [九合约说明](../contracts/evm-v2/README.md)。
+`D:/inj/next-injective-git/cli/README.md` 和 `D:/inj/next-injective-git/web/README.md` 文件不存在，旧入口不再作为有效文档链接。目录源码请直接查看 [CLI](../cli/)、[Web](../web/) 和 [九合约说明](../contracts/evm-v3-ipfs/README.md)。
 
 本轮测试辅助进程因环境变量缺失产生的五个缓存目录已在基线登记；自动审批拒绝清理，未删除或移动。不要把它们识别为业务源码。
 
@@ -120,7 +120,7 @@ AWS/R2 路径不依赖 Kubo 或 iGit IPFS 服务；现有 v3 仍是独立 legacy
 ## 🔧 合约和代码
 
 ### EVM V2 Suite（9个合约）
-详见 `../contracts/evm-v2/README.md`
+详见 `../contracts/evm-v3-ipfs/README.md`
 
 **基础设施：**
 1. SuiteDirectory - 根注册表

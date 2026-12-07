@@ -17,7 +17,7 @@ has three consequences worth internalizing before you click anything.
 
 This chapter covers every screen. The version-specific walkthroughs are in
 [Chapter 04 (Suite v4)](manual-suite-v4.md) and
-[Chapter 05 (Suite v2 + v3)](manual-suite-v2-v3.md).
+[Chapter 05 (Suite v3 (IPFS))](manual-suite-v2-v3.md).
 
 ## The suite query parameter
 
@@ -49,8 +49,8 @@ Concretely, for the worked example in this manual:
 
 | Generation | URL |
 |---|---|
-| Suite v4 (latest EVM, BYOS) | `https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=4` |
-| Suite v3 (earlier EVM, IPFS) | `https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=3` |
+| Suite v4 (BYOS) | `https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=4` |
+| Suite v3 (IPFS) | `https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=3` |
 | CosmWasm v1 (archive) | `https://www.igit.xyz/archive/cosmwasm-v1/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase` |
 
 Note that the archive is **not** a `?suite=` value. It is a separate route
@@ -181,11 +181,10 @@ repository at a particular ref, and the ref is part of the URL.
 - The owner, linked to the owner page. Long `inj1…` addresses are abbreviated
   for display; the full address is always available on the owner page.
 - The repository name in bold.
-- A **contract type badge**. Which one appears tells you the generation at a
-  glance:
-  - **EVM V4** with a **BYOS** tag — packfiles resolve from BYOS storage
+- A **repository badge** identifies the suite or archive:
+  - **Suite v4** — packfiles resolve from BYOS storage
     buckets through a verified manifest.
-  - **EVM V2 + V3** — the Injective EVM V2/V3 Suite contract.
+  - **Suite v3** — packfiles are retrieved through IPFS.
   - **CosmWasm V1** — the read-only archive contract.
 - A **suite version badge** — "Suite v3 · IPFS" or "Suite v4 · BYOS" — read
   from `SuiteDirectory.suiteVersion()`. Hovering explains it: "SuiteDirectory
@@ -197,8 +196,8 @@ repository at a particular ref, and the ref is part of the URL.
 - The description, when set.
 - Fork lineage as "forked from owner/repo", linked to the source.
 
-For the worked example, the Suite v4 URL shows the **EVM V4 / BYOS** badge and
-"Suite v4 · BYOS"; the `?suite=3` URL shows **EVM V2 + V3** and "Suite v3 · IPFS".
+In the worked example, the Suite v4 URL shows **Suite v4** and **Suite v4 · BYOS**.
+The `?suite=3` URL shows **Suite v3** and **Suite v3 · IPFS**.
 
 ### Stats row
 
@@ -419,8 +418,8 @@ transactions found." A hash that has not been indexed yet reports "tx not found
 protocol.
 
 - **Network pulse** with a live connection indicator and a manual **Refresh**.
-- **Source cards** for each surface: the EVM V2/V3 Suite (verified Directory
-  trust root, latest block, Blockscout link), **EVM V4** (successor suite, BYOS
+- **Source cards** for each surface: **Suite v3** (verified Directory
+  trust root, latest block, Blockscout link), **Suite v4** (successor suite, BYOS
   storage buckets — pack storage is stated as "S3 / Cloudflare R2"), and the
   CosmWasm v1 archive as an independent historical read-only surface.
 - **Gateway cards** for the Hong Kong and US IPFS gateways.
@@ -438,7 +437,7 @@ protocol.
   states the archive's status and limits:
 
   > Legacy CosmWasm V1 is read-only.
-  > The archive remains available at a session snapshot. Migration to EVM V2 is
+  > The archive remains available at a session snapshot. Migration to Suite v3 or later is
   > required and is not available from this page.
 
   with links to open the archive viewer and to view the contract on an explorer.
@@ -447,9 +446,9 @@ Metric cards report recent activity within a bounded block window, the latest
 observed block, the observation window size, and the last refresh time. The
 monitor refreshes every 90 seconds.
 
-If no Suite is configured, the monitor still loads and tells you precisely what
-is missing — "Add a verified EVM V2/V3 SuiteDirectory in Settings" or
-"Add a verified EVM V4 SuiteDirectory in Settings" — instead of showing zeros.
+If a suite has no configured Directory, Monitor asks you to "Add a verified
+SuiteDirectory for Suite v3 in Settings" or "Add a verified SuiteDirectory for
+Suite v4 in Settings".
 
 ## Map monitor
 
@@ -609,10 +608,8 @@ bytes are trusted, which is what makes a user-owned bucket safe to read from.
 
 ## Next
 
-- The latest EVM generation end to end →
-  [Chapter 04 · Suite v4](manual-suite-v4.md)
-- The earlier EVM generation end to end →
-  [Chapter 05 · Suite v2 + v3](manual-suite-v2-v3.md)
+- [Chapter 04 · Suite v4 (BYOS)](manual-suite-v4.md)
+- [Chapter 05 · Suite v3 (IPFS)](manual-suite-v2-v3.md)
 - The archive →
   [Chapter 06 · CosmWasm v1 archive](manual-cosmwasm-v1-archive.md)
 - Something looks wrong →

@@ -23,8 +23,8 @@ Git 托管栈，其控制平面是一套不可升级的 Injective EVM 合约套�
 | 01 | [快速开始](manual-getting-started.md) | 用户 | 安装、配置、第一个仓库、第一次推送 |
 | 02 | [CLI 命令参考](manual-cli-reference.md) | 用户、运维 | 全部 `igit` 命令及精确语法 |
 | 03 | [Web 应用指南](manual-web-guide.md) | 用户 | 每个界面、钱包流程、搜索、监控页 |
-| 04 | [Suite v4（最新 EVM）实操](manual-suite-v4.md) | 用户、开发者 | BYOS 路径端到端，附完整示例 |
-| 05 | [Suite v2 + v3（较早 EVM）实操](manual-suite-v2-v3.md) | 用户、开发者 | 旧 IPFS 路径端到端 |
+| 04 | [Suite v4（BYOS）实操](manual-suite-v4.md) | 用户、开发者 | BYOS 路径端到端，附完整示例 |
+| 05 | [Suite v3（IPFS）实操](manual-suite-v2-v3.md) | 用户、开发者 | 旧 IPFS 路径端到端 |
 | 06 | [CosmWasm v1 归档实操](manual-cosmwasm-v1-archive.md) | 用户、开发者 | 只读的历史仓库 |
 | 07 | [链上合约与协议](manual-protocol-contracts.md) | 开发者 | 套件模型、ref 形态、验证链 |
 | 08 | [BYOS 存储与凭据](manual-byos-storage.md) | 开发者、运维 | 存储配置、manifest、凭据规则 |
@@ -39,19 +39,11 @@ igit 有三代并存。它们**不是**同一运行时的不同选项，而是�
 | 代际 | 链上协议 | pack 存储 | 读/写 | 章节 |
 |---|---|---|---|---|
 | **Suite v4** | `suiteVersion() == 4` —— manifest 承诺（`manifestDigest` + `manifestSize` + `bootstrapLocator` + `revision`） | **BYOS**：你自有的 Amazon S3 或 Cloudflare R2 桶 | 可读**且可写** | [04](manual-suite-v4.md) |
-| **Suite v2 + v3** | `suiteVersion() <= 3` —— `commitSha` + `packUris(string[])` | **IPFS**：经网关读取 `ipfs://CID` | 可读**且可写** | [05](manual-suite-v2-v3.md) |
+| **Suite v3** | `suiteVersion() == 3` —— `commitSha` + `packUris(string[])` | **IPFS**：经网关读取 `ipfs://CID` | 可读**且可写** | [05](manual-suite-v2-v3.md) |
 | **CosmWasm v1** | CosmWasm 合约状态（独立的链路径） | 历史 IPFS | **只读**归档 | [06](manual-cosmwasm-v1-archive.md) |
 
-全项目使用两层命名，务必区分：
-
-- **EVM V2** 是*产品代际*名称。它描述的是把控制平面从 CosmWasm 迁到
-  Injective EVM，从而使普通的 Windows 与 Linux 操作不再需要 WSL2、
-  `injectived` 或本地 Kubo 守护进程。
-- **Suite v3 / v4** 是*协议版本*号，从链上 `SuiteDirectory.suiteVersion()`
-  读取。
-
-因此“EVM V2 代际”同时涵盖 Suite v3 与 Suite v4。权威表述见
-[ADR 0001](adr/0001-evm-v2-runtime-and-migration-scope.md) 与
+Suite v3（IPFS）和 Suite v4（BYOS）都运行在 Injective EVM 上。客户端读取
+链上的 `SuiteDirectory.suiteVersion()`，据此选择存储路径。详见
 [套件版本兼容矩阵](suite-version-compatibility.md)。
 
 ### 一句话选版本
@@ -59,9 +51,8 @@ igit 有三代并存。它们**不是**同一运行时的不同选项，而是�
 - **Suite v4 是当前最新路径。** 它是 2026-10-05 交付的存储中立后继。pack
   上传到你的自有桶，manifest 承诺写入链上，读取端执行完整验证回读。
   → [第 04 章](manual-suite-v4.md)
-- **Suite v2 与 v3 是较早的 EVM 路径。** Suite v3 是首个 EVM 发布，按设计
-  已冻结；每个 ref 指向一个或多个 `ipfs://` CID。Suite v2 从未作为 EVM
-  套件部署过——若真出现 v2 仓库，也会按 v3 形态读取。→ [第 05 章](manual-suite-v2-v3.md)
+- **Suite v3 使用 IPFS。** 协议已经冻结，每个 ref 指向一个或多个
+  `ipfs://` CID。→ [第 05 章](manual-suite-v2-v3.md)
 - **CosmWasm v1 已归档。** 只能通过显式的只读归档查看器访问，绝不作为
   自动回退。→ [第 06 章](manual-cosmwasm-v1-archive.md)
 
@@ -131,7 +122,7 @@ igit 有三代并存。它们**不是**同一运行时的不同选项，而是�
 | 云存储桶 | Amazon S3 或 Cloudflare R2 | **仅 Suite v4**；v4 推送必需 |
 | Kubo | 本地守护进程 | **仅 Suite v3**；v3 推送必需 |
 
-普通 EVM 操作**不**需要 `injectived`。去掉它正是 EVM V2 代际的全部意义。
+普通 EVM 操作**不**需要 `injectived`。
 
 ## 阅读路径
 
@@ -145,7 +136,7 @@ igit 有三代并存。它们**不是**同一运行时的不同选项，而是�
 **如果你在旧 IPFS 代际上维护仓库**
 
 1. [第 01 章 —— 快速开始](manual-getting-started.md)
-2. [第 05 章 —— Suite v2 + v3 实操](manual-suite-v2-v3.md)
+2. [第 05 章 —— Suite v3（IPFS）实操](manual-suite-v2-v3.md)
 3. [第 02 章 —— CLI 参考](manual-cli-reference.md)
 
 **如果你在做集成或审计**

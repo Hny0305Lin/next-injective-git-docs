@@ -11,7 +11,7 @@
  *    zh translation for `<name>.md`, point to `/zh/docs/<slug>`; otherwise
  *    fall through to the GitHub rule.
  * 3. Everything else (files outside `docs/`, like `../evidence/...`,
- *    `../contracts/evm-v2/README.md`, `../CLAUDE.md`, hidden `.agents/...`,
+ *    `../contracts/evm-v3-ipfs/README.md`, `../CLAUDE.md`, hidden `.agents/...`,
  *    or docs files excluded from the site): point to the file/folder on
  *    GitHub (`blob`/`tree` at the `dev` branch, which tracks these paths).
  *

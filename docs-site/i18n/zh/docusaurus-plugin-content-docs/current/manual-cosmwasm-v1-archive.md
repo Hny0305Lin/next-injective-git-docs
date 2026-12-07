@@ -48,7 +48,7 @@ https://www.igit.xyz/archive/cosmwasm-v1/inj1sh4v00qgzjy25a73mqheew8q200punaglrz
 
 | 元素 | 含义 |
 |---|---|
-| 横幅 | **Migration to EVM V2 or newer required** —— "This repository remains readable from the CosmWasm V1 archive. Editing and current repository features require a future migration to the EVM V2 or newer Suite." |
+| 横幅 | **Migration to Suite v3 or later required** —— "This repository remains readable from the CosmWasm V1 archive. Editing and current repository features require a future migration to Suite v3 or later." |
 | 横幅按钮 | **Migration unavailable** —— v1 → EVM 的仓库级迁移路径今天并不提供 |
 | 合约类型徽章 | **CosmWasm V1** |
 | 描述 | `igit demo: README, code, history` |
@@ -147,7 +147,7 @@ EVM 套件引导上的一次性事件；窗口是否仍开放取决于套件的�
 
 ## 下一步
 
-- 较早 EVM 代际 → [第 05 章 · Suite v2 + v3](manual-suite-v2-v3.md)
-- 最新 EVM 代际 → [第 04 章 · Suite v4](manual-suite-v4.md)
+- [第 05 章 · Suite v3（IPFS）](manual-suite-v2-v3.md)
+- [第 04 章 · Suite v4（BYOS）](manual-suite-v4.md)
 - 完整版本矩阵 → [套件版本兼容矩阵](suite-version-compatibility.md)
 - 某处失败 → [第 10 章 · 故障排查](manual-troubleshooting.md)

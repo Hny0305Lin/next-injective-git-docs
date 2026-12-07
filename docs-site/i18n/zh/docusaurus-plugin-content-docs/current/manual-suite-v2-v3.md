@@ -1,4 +1,4 @@
-# 05 · Suite v2 + v3 实操 —— 较早 EVM 代际（IPFS）
+# 05 · Suite v3（IPFS）实操
 
 状态：手册章节。读者：用户与开发者。最后更新：2026-10-05。
 
@@ -10,11 +10,7 @@ Suite v3 是 igit 首个已发布的 EVM 代际。其控制平面与 v4 一样�
 不再获得新的存储特性，全部新开发都发生在 [Suite v4](manual-suite-v4.md) 上。
 它仍然完全可读可写，既有的 v3 仓库也永远通过其原始路径可达。
 
-> **为什么叫"v2 + v3"？** "EVM V2" 是*产品代际*名称——把控制平面从
-> CosmWasm 迁到 Injective EVM 这件事。Suite v2 从未作为 EVM 套件**部署**；
-> Suite v3 才是首个 EVM 发布。若真出现 v2 套件，其 ref 早于后继 ABI，会按
-> v3 形态读取。这就是该代际的 Web 徽章显示 **EVM V2 + V3**、套件徽章显示
-> **Suite v3 · IPFS** 的原因。
+仓库页显示 **Suite v3** 仓库徽章和 **Suite v3 · IPFS** 套件徽章。
 
 本章通篇使用的实操示例：
 
@@ -256,7 +252,7 @@ https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?su
 
 | 元素 | v3 上的预期 |
 |---|---|
-| 合约类型徽章 | **EVM V2 + V3** |
+| 仓库徽章 | **Suite v3** |
 | 套件徽章 | "Suite v3 · IPFS" |
 | 描述 | `Injective EVM demo repository for igit.xyz` |
 | 统计行 | HEAD SHA、分支数、标签数、packfile 数（示例 ref 携带一个 IPFS pack） |
@@ -273,8 +269,8 @@ https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?su
 
 `?suite=3` 参数选择的就是这个副本。用
 [`?suite=4`](manual-suite-v4.md#第-6-步--在-web-应用中浏览仓库)对比同名仓库
-的最新代际：该页显示 **EVM V4 / BYOS** 徽章，其 pack 位于用户自有桶而非
-IPFS。
+在 Suite v4（BYOS）上的副本。该页显示 **Suite v4** 与 **Suite v4 · BYOS**，
+其 pack 位于用户自有存储桶。
 
 ## 第 7 步 —— 明确你刚刚证明了什么
 
@@ -283,7 +279,7 @@ IPFS。
 - [x] 一次推送产生了持久、已复制的 IPFS pack，然后 ref 才移动。
 - [x] `igit refs` 报告提交与 pack 数量。
 - [x] 一次仅用网关的克隆在无本地 Kubo 的情况下成功。
-- [x] Web 应用以 **EVM V2 + V3 / Suite v3 · IPFS** 徽章渲染 `?suite=3` 下
+- [x] Web 应用以 **Suite v3** 与 **Suite v3 · IPFS** 徽章渲染 `?suite=3` 下
       的仓库。
 
 ## 迁移，各一段话

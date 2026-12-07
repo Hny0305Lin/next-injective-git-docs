@@ -27,13 +27,13 @@
     "message": "03 · Web 应用指南",
     "description": "The label for the doc item '03 · Web Application Guide' in sidebar 'docs', linking to the doc manual-web-guide"
   },
-  "sidebar.docs.doc.04 · Suite v4 (Latest EVM, BYOS)": {
-    "message": "04 · Suite v4（最新 EVM，BYOS）",
-    "description": "The label for the doc item '04 · Suite v4 (Latest EVM, BYOS)' in sidebar 'docs', linking to the doc manual-suite-v4"
+  "sidebar.docs.doc.04 · Suite v4 (BYOS)": {
+    "message": "04 · Suite v4（BYOS）",
+    "description": "The label for the doc item '04 · Suite v4 (BYOS)' in sidebar 'docs', linking to the doc manual-suite-v4"
   },
-  "sidebar.docs.doc.05 · Suite v2 + v3 (Earlier EVM, IPFS)": {
-    "message": "05 · Suite v2 + v3（较早 EVM，IPFS）",
-    "description": "The label for the doc item '05 · Suite v2 + v3 (Earlier EVM, IPFS)' in sidebar 'docs', linking to the doc manual-suite-v2-v3"
+  "sidebar.docs.doc.05 · Suite v3 (IPFS)": {
+    "message": "05 · Suite v3（IPFS）",
+    "description": "The label for the doc item '05 · Suite v3 (IPFS)' in sidebar 'docs', linking to the doc manual-suite-v2-v3"
   },
   "sidebar.docs.doc.06 · CosmWasm v1 Archive": {
     "message": "06 · CosmWasm v1 归档",

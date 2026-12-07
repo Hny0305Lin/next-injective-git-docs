@@ -251,7 +251,7 @@ Native Windows has three distinct scopes:
 - Publish checksum-verified Windows `igit.exe` and `git-remote-igit.exe` assets
   with a native installer that selects, renames, installs, and updates PATH.
 - Rename any WSL bootstrap as an explicit legacy operator path; it must not be
-  presented as normal EVM V2 setup.
+  presented as normal Injective EVM setup.
 - Add managed native Kubo `start`, `stop`, `status`, and on-demand restart for
   the explicit legacy IPFS profile only; this is not a dependency for BYOS.
 - From a clean Windows VM and release artifacts only, complete `init`, `push`,

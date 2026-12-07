@@ -702,5 +702,5 @@ routes every `list`, `fetch`, and `push` to the matching implementation.
 
 - The web application → [Chapter 03](manual-web-guide.md)
 - Suite v4 in practice → [Chapter 04](manual-suite-v4.md)
-- Suite v2 + v3 in practice → [Chapter 05](manual-suite-v2-v3.md)
+- Suite v3 (IPFS) in practice → [Chapter 05](manual-suite-v2-v3.md)
 - Storage profiles → [Chapter 08](manual-byos-storage.md)

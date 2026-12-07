@@ -10,8 +10,8 @@ CLI/Web/合约的构建与测试闭环、协议测试向量、如何为未来的
 
 | 路径 | 内容 |
 |---|---|
-| `contracts/evm-v2/` | Suite v3 —— 九个 Solidity 合约、Foundry 配置、已检入的 `abi/`、`artifacts/`、`out/` |
-| `contracts/evm-v2-successor/` | Suite v4 —— 演进后的 `RepositoryCore.sol`；其余八个源文件与 v3 字节一致 |
+| `contracts/evm-v3-ipfs/` | Suite v3 —— 九个 Solidity 合约、Foundry 配置、已检入的 `abi/`、`artifacts/`、`out/` |
+| `contracts/evm-v4-byos/` | Suite v4 —— 演进后的 `RepositoryCore.sol`；其余八个源文件与 v3 字节一致 |
 | `cli/` | `igit`（`cmd/igit`）、`git-remote-igit`（`cmd/git-remote-igit`）、套件部署与迁移工具、`internal/` 包 |
 | `web/` | React + Vite 浏览器应用（Suite 读取与 legacy EVM 交易使用 viem） |
 | `protocol/` | 共享协议材料 —— `packmanifest/vectors.json` canonical-JSON 交叉向量 |
@@ -80,18 +80,18 @@ Solidity 精确锁定在 **`0.8.24`**（不是 `^`），启用优化器与 `via_
 的一致性：
 
 ```console
-$ npm ci --prefix contracts/evm-v2
-$ npm run check --prefix contracts/evm-v2           # 或 --write-abi / --write-artifacts
+$ npm ci --prefix contracts/evm-v3-ipfs
+$ npm run check --prefix contracts/evm-v3-ipfs           # 或 --write-abi / --write-artifacts
 
-$ npm ci --prefix contracts/evm-v2-successor
-$ npm run check --prefix contracts/evm-v2-successor
+$ npm ci --prefix contracts/evm-v4-byos
+$ npm run check --prefix contracts/evm-v4-byos
 ```
 
 装有 Foundry 时，你还可以额外运行套件的状态机测试、引导顺序、策略挂钩、
 能力、gas 报告与不变量检查：
 
 ```console
-$ cd contracts/evm-v2 && forge build && forge test -vvv
+$ cd contracts/evm-v3-ipfs && forge build && forge test -vvv
 ```
 
 > **Foundry 注记。** 项目自己的机器当前 `PATH` 上没有 `forge`，因此项目

@@ -1,4 +1,4 @@
-# 04 · Suite v4 Walkthrough — The Latest EVM Generation (BYOS)
+# 04 · Suite v4 Walkthrough — BYOS
 
 Status: manual chapter. Audience: users and developers. Last updated: 2026-10-05.
 
@@ -120,9 +120,8 @@ $ igit suite info --json
 you configured the legacy Directory; any other version is rejected outright,
 because the client accepts only 3 and 4 and fails closed.
 
-In the web application the same fact is rendered as a badge on the repository
-page: **EVM V4** with the **BYOS** tag, and the suite badge reads
-"Suite v4 · BYOS".
+The repository page shows the **Suite v4** repository badge and the
+**Suite v4 · BYOS** suite badge.
 
 ## Step 2 — Create the storage bucket
 
@@ -283,7 +282,7 @@ The Kubo checks report `SKIP`. What must be `OK`:
 
 - `git` and `git-remote-igit` on `PATH`
 - `SuiteDirectory` configured
-- `chain backend` — the EVM v3/v4 immutable suite
+- `chain backend` — the immutable Injective EVM Suite backend
 - `EVM RPC` — chain ID matching the profile
 - `key_name` and `signing key`
 - `upload.endpoint` and `upload.authorization` (used for the legacy replication
@@ -370,7 +369,7 @@ What you should see, and what it means:
 
 | Element | Expected on v4 |
 |---|---|
-| Contract type badge | **EVM V4** with a **BYOS** tag |
+| Repository badge | **Suite v4** |
 | Suite badge | "Suite v4 · BYOS" |
 | Stats row | HEAD SHA, branch count, tag count, packfile count |
 | Clone box | `igit clone igit://inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase` |
@@ -388,8 +387,8 @@ Compare against the earlier generation:
 https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=3
 ```
 
-That page shows **EVM V2 + V3** and "Suite v3 · IPFS" instead. Same name, same
-owner, different generation — which is exactly what the parameter is for.
+That page shows **Suite v3** and **Suite v3 · IPFS** for the same owner and
+repository name on Suite v3.
 
 ## Step 7 — Clone and verify
 
@@ -486,7 +485,7 @@ enabled, and keep object lifecycle rules from expiring your packs.
 - [x] A fresh clone verified the manifest and every pack before Git ingested
       them.
 - [x] The web application renders the repository under `?suite=4` with the
-      **EVM V4 / BYOS** badge.
+      **Suite v4** and **Suite v4 · BYOS** badges.
 
 ## Operational checklist
 
@@ -513,7 +512,7 @@ mainnet governance approval. See [project status](project-status.md).
 
 ## Next
 
-- The earlier EVM generation → [Chapter 05 · Suite v2 + v3](manual-suite-v2-v3.md)
+- [Chapter 05 · Suite v3 (IPFS)](manual-suite-v2-v3.md)
 - Storage profiles in depth → [Chapter 08 · BYOS storage](manual-byos-storage.md)
 - The contract model → [Chapter 07 · Contracts and protocol](manual-protocol-contracts.md)
 - Something is failing → [Chapter 10 · Troubleshooting](manual-troubleshooting.md)

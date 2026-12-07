@@ -155,14 +155,14 @@ endpoint, the block explorer, and the SuiteDirectory address.
 This is the single trust root. Ordinary clients point at one address per
 generation and never mix backends.
 
-For the **latest EVM generation (Suite v4)** on testnet:
+For the **Suite v4 (BYOS)** on testnet:
 
 ```console
 $ igit config set evm_suite_directory_address 0xf987396475d0a4c96b722e993a95d8720a6292ad
 evm_suite_directory_address = 0xf987396475d0a4c96b722e993a95d8720a6292ad
 ```
 
-For the **earlier EVM generation (Suite v3)** on testnet:
+For the **Suite v3 (IPFS)** on testnet:
 
 ```console
 $ igit config set evm_suite_directory_address 0xf8844F90887731FFd607E1f59e39a3918F6eAb35
@@ -281,7 +281,7 @@ Each check reports `OK`, `WARN`, `FAIL`, or `SKIP`, and the report ends with a
 | `git` | Git is on `PATH` |
 | `git-remote-igit` | The remote helper is on `PATH` |
 | `SuiteDirectory` | An address is configured |
-| `chain backend` | The EVM v3/v4 immutable suite backend is selected |
+| `chain backend` | The immutable Injective EVM Suite backend is selected |
 | `LCD` | Always `SKIP` — ordinary runtime is EVM-only |
 | `read gateway` | At least one configured read gateway answers `/healthz` |
 | `key_name` | A signing key name is configured |
@@ -394,13 +394,13 @@ $ igit username release                                           # give it back
 The public web application at <https://www.igit.xyz> reads the same chain with
 no installation at all.
 
-Your repository, on the latest EVM generation (Suite v4):
+Your repository, on the Suite v4 (BYOS):
 
 ```text
 https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=4
 ```
 
-The same name on the earlier EVM generation (Suite v3):
+The same name on the Suite v3 (IPFS):
 
 ```text
 https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=3
@@ -469,6 +469,6 @@ igit sponsor <owner> <repo> 0.5 "nice work"
 
 - Full command surface → [Chapter 02 · CLI command reference](manual-cli-reference.md)
 - The web application → [Chapter 03 · Web application guide](manual-web-guide.md)
-- The latest generation end to end → [Chapter 04 · Suite v4](manual-suite-v4.md)
-- The earlier generation end to end → [Chapter 05 · Suite v2 + v3](manual-suite-v2-v3.md)
+- [Chapter 04 · Suite v4 (BYOS)](manual-suite-v4.md)
+- [Chapter 05 · Suite v3 (IPFS)](manual-suite-v2-v3.md)
 - Something is broken → [Chapter 10 · Troubleshooting](manual-troubleshooting.md)

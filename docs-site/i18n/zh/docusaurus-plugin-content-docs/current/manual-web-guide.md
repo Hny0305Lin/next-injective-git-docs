@@ -15,7 +15,7 @@
 
 本章覆盖每个界面。按版本划分的实操见
 [第 04 章（Suite v4）](manual-suite-v4.md) 与
-[第 05 章（Suite v2 + v3）](manual-suite-v2-v3.md)。
+[第 05 章（Suite v3（IPFS））](manual-suite-v2-v3.md)。
 
 ## suite 查询参数
 
@@ -164,10 +164,10 @@ URL 的一部分。
 - 所有者，链接到所有者页。较长的 `inj1…` 地址显示时缩写；完整地址始终
   可在所有者页查看。
 - 加粗的仓库名。
-- **合约类型徽章**。出现哪一个一眼即可看出代际：
-  - **EVM V4** 带 **BYOS** 标记 —— packfile 经已验证 manifest 从 BYOS
+- **仓库徽章**标识套件或归档类型：
+  - **Suite v4** —— packfile 经已验证 manifest 从 BYOS
     存储桶解析。
-  - **EVM V2 + V3** —— Injective EVM V2/V3 套件合约。
+  - **Suite v3** —— packfile 通过 IPFS 读取。
   - **CosmWasm V1** —— 只读归档合约。
 - **套件版本徽章** —— "Suite v3 · IPFS" 或 "Suite v4 · BYOS" —— 从
   `SuiteDirectory.suiteVersion()` 读取。悬停说明："SuiteDirectory
@@ -178,9 +178,8 @@ URL 的一部分。
 - 描述（若已设置）。
 - fork 谱系 "forked from owner/repo"，链接到来源。
 
-对实操示例而言，Suite v4 URL 显示 **EVM V4 / BYOS** 徽章与
-"Suite v4 · BYOS"；`?suite=3` URL 显示 **EVM V2 + V3** 与
-"Suite v3 · IPFS"。
+在实操示例中，Suite v4 URL 显示 **Suite v4** 与 **Suite v4 · BYOS**。
+`?suite=3` URL 显示 **Suite v3** 与 **Suite v3 · IPFS**。
 
 ### 统计行
 
@@ -375,8 +374,8 @@ yet)."。
 `/monitor` 只读且无需钱包。它是协议的运维脉搏。
 
 - **网络脉搏**，含实时连接指示与手动 **Refresh**。
-- 每个面的**来源卡**：EVM V2/V3 套件（已验证 Directory 信任根、最新区块、
-  Blockscout 链接）、**EVM V4**（后继套件、BYOS 存储桶——pack 存储标注为
+- 每个面的**来源卡**：**Suite v3**（已验证 Directory 信任根、最新区块、
+  Blockscout 链接）、**Suite v4**（后继套件、BYOS 存储桶——pack 存储标注为
   "S3 / Cloudflare R2"），以及作为独立历史只读面的 CosmWasm v1 归档。
 - 香港与美国 IPFS 网关的**网关卡**。
 - 旧副本与当前归档路径的**存储供应者卡**，并附诚实的免责声明：
@@ -391,7 +390,7 @@ yet)."。
   仓库计数。*V1 boundary* 声明归档的状态与边界：
 
   > Legacy CosmWasm V1 is read-only.
-  > The archive remains available at a session snapshot. Migration to EVM V2 is
+  > The archive remains available at a session snapshot. Migration to Suite v3 or later is
   > required and is not available from this page.
 
   并附打开归档查看器与在浏览器查看合约的链接。
@@ -399,9 +398,8 @@ yet)."。
 指标卡报告有界区块窗口内的近期活动、最新观察区块、观察窗口大小与最后
 刷新时间。监控每 90 秒自动刷新。
 
-若未配置 Suite，监控仍会加载并准确告诉你缺什么——"Add a verified EVM
-V2/V3 SuiteDirectory in Settings" 或 "Add a verified EVM V4
-SuiteDirectory in Settings"——而不是显示一排零。
+若某个套件未配置 Directory，Monitor 会显示 "Add a verified SuiteDirectory for
+Suite v3 in Settings" 或 "Add a verified SuiteDirectory for Suite v4 in Settings"。
 
 ## 地图监控
 
@@ -548,10 +546,8 @@ Web 应用中的每次写操作都是由你的钱包签名的 EVM 交易。界�
 
 ## 下一步
 
-- 最新 EVM 代际端到端 →
-  [第 04 章 · Suite v4](manual-suite-v4.md)
-- 较早 EVM 代际端到端 →
-  [第 05 章 · Suite v2 + v3](manual-suite-v2-v3.md)
+- [第 04 章 · Suite v4（BYOS）](manual-suite-v4.md)
+- [第 05 章 · Suite v3（IPFS）](manual-suite-v2-v3.md)
 - 归档 →
   [第 06 章 · CosmWasm v1 归档](manual-cosmwasm-v1-archive.md)
 - 某处看起来不对 →

@@ -9,12 +9,12 @@ igit 协议经历了多个世代。本文档是"存在哪些套件协议版本�
 
 ## 协议版本表
 
-| 版本 | 世代 | 链上 ref 形态 | Pack 获取 | CLI 读取 | Web 读取 |
+| 版本 | 套件或平台 | 链上 ref 形态 | Pack 获取 | CLI 读取 | Web 读取 |
 |---------|-----|-------------------|----------------|------------|------------|
 | v1 | CosmWasm（已归档） | CosmWasm 合约状态 | IPFS（历史） | 归档工具（只读） | `cosmwasm-v1.ts`（归档标签页） |
-| v2 | EVM（v3 前，未部署） | —（假定与 v3 相同） | — | —（v3 回退） | v3 回退 |
-| v3 | EVM V2 首个发布 | `commitSha + packUris(string[])` | IPFS 网关 | 旧路径（Kubo/网关） | `registry.ts` 旧路径 + `gitstore.ts` loadRef |
-| v4 | EVM V2 后继 | `manifestDigest + manifestSize + bootstrapLocator + revision` | BYOS（aws-s3/cloudflare-r2） | BYOS 路径（已验证 manifest） | `registry.ts` 后继 + `gitstore.ts` loadVerifiedRef |
+| v2 | 未部署 | — | — | 不支持 | 不支持 |
+| v3 | Suite v3（IPFS） | `commitSha + packUris(string[])` | IPFS 网关 | 旧路径（Kubo/网关） | `registry.ts` 旧路径 + `gitstore.ts` loadRef |
+| v4 | Suite v4（BYOS） | `manifestDigest + manifestSize + bootstrapLocator + revision` | BYOS（aws-s3/cloudflare-r2） | BYOS 路径（已验证 manifest） | `registry.ts` 后继 + `gitstore.ts` loadVerifiedRef |
 | v5+ | 未来 | 未知 | 未知 | —（需更新） | v4 ABI 回退 + 警告 |
 
 ## 规则
@@ -23,8 +23,8 @@ igit 协议经历了多个世代。本文档是"存在哪些套件协议版本�
 SuiteDirectory 合约上的 `suiteVersion()` 决定读写使用哪种协议形态。客户端
 从不猜测；它们从链上读取版本并据此分派。
 
-### R2：v3 及更早 → IPFS 路径
-`suiteVersion <= 3` 的套件把 ref 存为 `commitSha + packUris[]`，每个
+### R2：Suite v3 → IPFS 路径 {#r2v3-及更早--ipfs-路径}
+Suite v3 把 ref 存为 `commitSha + packUris[]`，每个
 packUri 是一个 `ipfs://CID`。内容经 IPFS 网关获取。该路径已冻结，不再
 新增功能。
 

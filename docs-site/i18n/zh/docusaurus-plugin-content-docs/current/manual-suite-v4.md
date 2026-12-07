@@ -1,4 +1,4 @@
-# 04 · Suite v4 实操 —— 最新 EVM 代际（BYOS）
+# 04 · Suite v4（BYOS）实操
 
 状态：手册章节。读者：用户与开发者。最后更新：2026-10-05。
 
@@ -111,8 +111,7 @@ $ igit suite info --json
 配置的是旧 Directory；任何其他版本都会被直接拒绝，因为客户端只接受 3 和
 4，否则 fail-closed。
 
-在 Web 应用中，同一事实渲染为仓库页上的徽章：带 **BYOS** 标记的
-**EVM V4**，套件徽章为 "Suite v4 · BYOS"。
+仓库页显示 **Suite v4** 仓库徽章和 **Suite v4 · BYOS** 套件徽章。
 
 ## 第 2 步 —— 创建存储桶
 
@@ -265,7 +264,7 @@ Kubo 相关检查报告 `SKIP`。必须为 `OK` 的项：
 
 - `git` 与 `git-remote-igit` 在 `PATH` 上
 - `SuiteDirectory` 已配置
-- `chain backend` —— EVM v3/v4 不可变套件
+- `chain backend` —— Injective EVM 不可变套件后端
 - `EVM RPC` —— 链 ID 与 profile 匹配
 - `key_name` 与 `signing key`
 - `upload.endpoint` 与 `upload.authorization`（用于旧复制通道；v4 BYOS
@@ -346,7 +345,7 @@ https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?su
 
 | 元素 | v4 上的预期 |
 |---|---|
-| 合约类型徽章 | 带 **BYOS** 标记的 **EVM V4** |
+| 仓库徽章 | **Suite v4** |
 | 套件徽章 | "Suite v4 · BYOS" |
 | 统计行 | HEAD SHA、分支数、标签数、packfile 数 |
 | 克隆框 | `igit clone igit://inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase` |
@@ -363,8 +362,7 @@ SuiteDirectory；改成 `?suite=3`，你会得到同名仓库的 v3 副本（若
 https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=3
 ```
 
-该页显示 **EVM V2 + V3** 与 "Suite v3 · IPFS"。同名、同所有者、不同代际
-——这正是该参数存在的意义。
+该页显示同一所有者在 Suite v3 上的同名仓库，徽章为 **Suite v3** 与 **Suite v3 · IPFS**。
 
 ## 第 7 步 —— 克隆并验证
 
@@ -456,7 +454,7 @@ igit doctor --push
 - [x] pack 在 ref 移动之前完成上传、回读与摘要验证。
 - [x] ref 在 revision CAS 下前进。
 - [x] 全新克隆在 Git 摄取之前验证了 manifest 与每个 pack。
-- [x] Web 应用以 **EVM V4 / BYOS** 徽章渲染 `?suite=4` 下的仓库。
+- [x] Web 应用以 **Suite v4** 与 **Suite v4 · BYOS** 徽章渲染 `?suite=4` 下的仓库。
 
 ## 运维清单
 
@@ -482,7 +480,7 @@ Suite v4 已**交付**：后继套件部署并激活于 Injective 测试网，CL
 
 ## 下一步
 
-- 较早 EVM 代际 → [第 05 章 · Suite v2 + v3](manual-suite-v2-v3.md)
+- [第 05 章 · Suite v3（IPFS）](manual-suite-v2-v3.md)
 - 存储 profile 深入 → [第 08 章 · BYOS 存储](manual-byos-storage.md)
 - 合约模型 → [第 07 章 · 合约与协议](manual-protocol-contracts.md)
 - 某处失败 → [第 10 章 · 故障排查](manual-troubleshooting.md)

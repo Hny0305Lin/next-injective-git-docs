@@ -27,8 +27,8 @@ URLs.
 | 01 | [Getting started](manual-getting-started.md) | user | Install, configure, first repository, first push |
 | 02 | [CLI command reference](manual-cli-reference.md) | user, operator | Every `igit` command with exact grammar |
 | 03 | [Web application guide](manual-web-guide.md) | user | Every screen, wallet flow, search, monitors |
-| 04 | [Suite v4 (latest EVM) walkthrough](manual-suite-v4.md) | user, developer | The BYOS path end to end, with worked examples |
-| 05 | [Suite v2 + v3 (earlier EVM) walkthrough](manual-suite-v2-v3.md) | user, developer | The legacy IPFS path end to end |
+| 04 | [Suite v4 (BYOS) walkthrough](manual-suite-v4.md) | user, developer | The BYOS path end to end, with worked examples |
+| 05 | [Suite v3 (IPFS) walkthrough](manual-suite-v2-v3.md) | user, developer | The legacy IPFS path end to end |
 | 06 | [CosmWasm v1 archive walkthrough](manual-cosmwasm-v1-archive.md) | user, developer | Read-only historical repositories |
 | 07 | [On-chain contracts and protocol](manual-protocol-contracts.md) | developer | Suite model, ref shapes, verification chain |
 | 08 | [BYOS storage and credentials](manual-byos-storage.md) | developer, operator | Storage profiles, manifest, credential rules |
@@ -45,22 +45,13 @@ version from the chain and dispatch.
 | Generation | On-chain protocol | Pack storage | Read/write | Chapter |
 |---|---|---|---|---|
 | **Suite v4** | `suiteVersion() == 4` — manifest commitment (`manifestDigest` + `manifestSize` + `bootstrapLocator` + `revision`) | **BYOS**: your own Amazon S3 or Cloudflare R2 bucket | Read **and write** | [04](manual-suite-v4.md) |
-| **Suite v2 + v3** | `suiteVersion() <= 3` — `commitSha` + `packUris(string[])` | **IPFS**: `ipfs://CID` through gateways | Read **and write** | [05](manual-suite-v2-v3.md) |
+| **Suite v3** | `suiteVersion() == 3` — `commitSha` + `packUris(string[])` | **IPFS**: `ipfs://CID` through gateways | Read **and write** | [05](manual-suite-v2-v3.md) |
 | **CosmWasm v1** | CosmWasm contract state (separate chain path) | Historic IPFS | **Read-only** archive | [06](manual-cosmwasm-v1-archive.md) |
 
-Two naming layers are used throughout the project and it matters that you keep
-them apart:
-
-- **EVM V2** is a *product-generation* name. It describes moving the control
-  plane from CosmWasm to Injective EVM so that ordinary Windows and Linux
-  operation no longer requires WSL2, `injectived`, or a local Kubo daemon.
-- **Suite v3 / v4** are *protocol version* numbers, read from
-  `SuiteDirectory.suiteVersion()` on chain.
-
-So "EVM V2 generation" covers both Suite v3 and Suite v4. See
-[ADR 0001](adr/0001-evm-v2-runtime-and-migration-scope.md) and the
-[suite version compatibility matrix](suite-version-compatibility.md) for the
-authoritative statement.
+Suite v3 (IPFS) and Suite v4 (BYOS) both run on Injective EVM. Clients read
+the protocol version from the on-chain `SuiteDirectory.suiteVersion()`
+and use it to select the storage path. See the
+[suite version compatibility matrix](suite-version-compatibility.md).
 
 ### Version selection in one line each
 
@@ -68,10 +59,8 @@ authoritative statement.
   delivered on 2026-10-05. Packs are uploaded to a bucket you own, the manifest
   commitment is written on chain, and the reader verifies a full read-back.
   → [Chapter 04](manual-suite-v4.md)
-- **Suite v2 and v3 are the earlier EVM path.** Suite v3 is the first EVM
-  release and is frozen by design; every ref points at one or more `ipfs://`
-  CIDs. Suite v2 was never deployed as an EVM suite — a v2 repository, if one
-  ever surfaced, would be read through the v3 shape. → [Chapter 05](manual-suite-v2-v3.md)
+- **Suite v3 uses IPFS.** Its protocol is frozen and each ref points to one
+  or more `ipfs://` CIDs. → [Chapter 05](manual-suite-v2-v3.md)
 - **CosmWasm v1 is archived.** It is reachable only through an explicit,
   read-only archive viewer. It is never an automatic fallback. → [Chapter 06](manual-cosmwasm-v1-archive.md)
 
@@ -92,9 +81,9 @@ The repository exists in more than one generation at the same name. That is
 exactly why the web application accepts a `?suite=` parameter — it is how a
 reader says *which generation's copy of this name* they mean:
 
-- Latest EVM, Suite v4 (BYOS):
+- Suite v4 (BYOS):
   `https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=4`
-- Earlier EVM, Suite v3 (IPFS):
+- Suite v3 (IPFS):
   `https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=3`
 - Archived CosmWasm v1 (read-only):
   `https://www.igit.xyz/archive/cosmwasm-v1/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase`
@@ -145,8 +134,7 @@ meaningful on a single repository URL.
 | Cloud bucket | Amazon S3 or Cloudflare R2 | **Suite v4 only**; required to push on v4 |
 | Kubo | Local daemon | **Suite v3 only**; required to push on v3 |
 
-`injectived` is **not** a prerequisite for ordinary EVM operation. That removal
-is the entire point of the EVM V2 generation.
+`injectived` is **not** a prerequisite for ordinary EVM operation.
 
 ## Reading paths
 
@@ -160,7 +148,7 @@ is the entire point of the EVM V2 generation.
 **If you maintain a repository on the older IPFS generation**
 
 1. [Chapter 01 — Getting started](manual-getting-started.md)
-2. [Chapter 05 — Suite v2 + v3 walkthrough](manual-suite-v2-v3.md)
+2. [Chapter 05 — Suite v3 (IPFS) walkthrough](manual-suite-v2-v3.md)
 3. [Chapter 02 — CLI reference](manual-cli-reference.md)
 
 **If you are integrating or auditing**

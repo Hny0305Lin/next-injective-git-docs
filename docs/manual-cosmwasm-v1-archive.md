@@ -54,7 +54,7 @@ What you should see, and what it means:
 
 | Element | Meaning |
 |---|---|
-| Banner | **Migration to EVM V2 or newer required** — "This repository remains readable from the CosmWasm V1 archive. Editing and current repository features require a future migration to the EVM V2 or newer Suite." |
+| Banner | **Migration to Suite v3 or later required** — "This repository remains readable from the CosmWasm V1 archive. Editing and current repository features require a future migration to Suite v3 or later." |
 | Banner button | **Migration unavailable** — a v1 → EVM repository migration path is not offered today |
 | Contract type badge | **CosmWasm V1** |
 | Description | `igit demo: README, code, history` |
@@ -164,7 +164,7 @@ date — check with `igit username show <name>`.
 
 ## Next
 
-- The earlier EVM generation → [Chapter 05 · Suite v2 + v3](manual-suite-v2-v3.md)
-- The latest EVM generation → [Chapter 04 · Suite v4](manual-suite-v4.md)
+- [Chapter 05 · Suite v3 (IPFS)](manual-suite-v2-v3.md)
+- [Chapter 04 · Suite v4 (BYOS)](manual-suite-v4.md)
 - The full version matrix → [suite version compatibility](suite-version-compatibility.md)
 - Something is failing → [Chapter 10 · Troubleshooting](manual-troubleshooting.md)

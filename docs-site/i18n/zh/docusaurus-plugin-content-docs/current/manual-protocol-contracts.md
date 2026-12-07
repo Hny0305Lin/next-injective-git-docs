@@ -4,7 +4,7 @@
 
 本章是 igit 控制平面的开发者视角模型：套件是什么、它如何部署并冻结、每个
 合约做什么、两个 EVM ref 形态如何不同，以及客户端在读或写之前究竟验证
-什么。来源：`contracts/evm-v2/`（Suite v3）、`contracts/evm-v2-successor/`
+什么。来源：`contracts/evm-v3-ipfs/`（Suite v3）、`contracts/evm-v4-byos/`
 （Suite v4）与[套件版本兼容矩阵](suite-version-compatibility.md)。
 
 ## 套件一览
@@ -157,7 +157,7 @@ revert `CommitmentMismatch`。`commitSha` 被校验并写入事件，但**从不
 
 ### 两套件间的字节一致性
 
-在 `contracts/evm-v2-successor/src` 中，除 `RepositoryCore` 外的八个合约与
+在 `contracts/evm-v4-byos/src` 中，除 `RepositoryCore` 外的八个合约与
 v3 源码字节一致；`SuiteDirectory` 仅在 `suiteVersion = 4` 上不同。
 `RepositoryCore` 是唯一被重写的合约——承诺状态、CAS、tombstone、可还原
 ref 名的事件，以及被移除的 pack-URI 机制。

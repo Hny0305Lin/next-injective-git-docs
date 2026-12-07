@@ -8,7 +8,7 @@
 
 ## Purpose
 
-The EVM V2 Web application must let a user choose an injected wallet that can
+The Web application must let a user choose an injected wallet that can
 connect to Injective EVM, switch or add chain `1439`, and sign the existing
 legacy type-0 EVM transactions. The application already presents repository
 owners as `inj1...` addresses, but that display conversion does not turn a
@@ -383,7 +383,7 @@ Before release, verify:
   return `eth_getTransactionReceipt` confirmation on chain `1439`.
 - A provider rejection, wrong chain, extension removal, account removal, and
   receipt uncertainty leave no false successful state.
-- UI copy never promises native Cosmos/Keplr signing for the EVM V2 path.
+- UI copy never promises native Cosmos/Keplr signing for the Injective EVM path.
 - The exact reviewed commit has green Web checks and the manual compatibility
   matrix is attached to the release review.
 

@@ -147,7 +147,7 @@ the repository.
 
 **The same `<owner>/<repo>` opens a different repository than expected.**
 The name exists in more than one generation. In the web, add `?suite=4`
-(latest EVM) or `?suite=3` (earlier EVM), or use the archive path for V1. In
+(Suite v4 · BYOS) or `?suite=3` (Suite v3 · IPFS), or use the archive path for V1. In
 the CLI, point `evm_suite_directory_address` at the matching generation.
 
 ## Web and wallets
@@ -175,7 +175,7 @@ always authoritative — the index is navigation-only.
 
 ## CosmWasm v1 archive
 
-**An archived repository shows "Migration to EVM V2 or newer required".**
+**An archived repository shows "Migration to Suite v3 or later required".**
 Expected. The V1 archive is read-only; editing and current features require a
 future migration that is not implemented. Browse, clone history out of it,
 and continue work on an EVM generation.

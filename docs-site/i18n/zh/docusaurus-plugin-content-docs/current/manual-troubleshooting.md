@@ -154,7 +154,7 @@ Coinbase、Brave、Keplr 的 EVM provider、Compass）或使用 WalletConnect。
 
 ## CosmWasm v1 归档
 
-**归档仓库显示 "Migration to EVM V2 or newer required"。**
+**归档仓库显示 "Migration to Suite v3 or later required"。**
 符合预期。V1 归档只读；编辑与当前功能需要尚未实现的未来迁移。浏览它、把
 历史克隆出来，然后在 EVM 代际上继续工作。
 

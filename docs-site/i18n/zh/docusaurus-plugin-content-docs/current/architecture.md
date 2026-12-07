@@ -1,16 +1,16 @@
 # 不可变 EVM 套件架构
 
 范围更新：2026-10-05（Asia/Shanghai）。Suite v4（BYOS 后继）已在
-`contracts/evm-v2-successor` 实现，部署并激活于 Injective 测试网，CLI/Web
+`contracts/evm-v4-byos` 实现，部署并激活于 Injective 测试网，CLI/Web
 经链上版本分派访问；真实 Cloudflare R2 端到端 Git 流程 PASS。2026-09-13
 的审计事实仍绑定于[审计基线](reconciliation-baseline-2026-09-12.md)。仍
 开放：真实 AWS S3 canary、Foundry 门禁、后继发布证据与主网审批。
 首个主网目标由 [ADR 0004](adr/0004-mainnet-storage-neutral-successor-and-byos-scope.md)
 固定：存储中立后继上的用户自有 AWS/R2 存储桶，不做仅 IPFS 的 v3 上线。
 
-## 当前实现：EVM V2 世代，套件版本 3 与 4
+## 当前实现：Suite v3（IPFS）与 Suite v4（BYOS） {#当前实现evm-v2-世代套件版本-3-与-4}
 
-普通产品代码路径是 EVM V2。网络 profile 包含端点、chain ID 与一个
+控制平面运行在 Injective EVM 上。网络 profile 包含端点、chain ID 与一个
 `SuiteDirectory` 地址。CLI、普通 Web 仓库路径与 `git-remote-igit` 都从该
 Directory 解析全部当前合约，且除非其链上 `suiteVersion()` 为 3 或 4、处于
 激活状态、代码哈希验证通过且内部绑定正确，否则 fail-closed。版本 3 分派
@@ -18,12 +18,8 @@ Directory 解析全部当前合约，且除非其链上 `suiteVersion()` 为 3 �
 [套件版本兼容矩阵](suite-version-compatibility.md)）。Web 另有独立、显式
 的 CosmWasm V1 归档查看器用于历史只读查阅；该查看器不是另一个
 SuiteDirectory，也不参与普通 Git 操作。
-EVM V2 是产品世代名；套件版本 3（IPFS）与 4（BYOS 后继）是协议版本，
-不是可选的 Cosmos/EVM 运行时。
-
-这是 EVM V2 产品世代的原因：CosmWasm V1 在 Windows 上要求 WSL2 承载的
-Push 工具链，而 Linux 原生运行。EVM 路径把 WSL2 与 `injectived` 从普通
-Windows 与 Linux 前置条件中移除。见
+CosmWasm V1 在 Windows 上通过 WSL2 运行 Push 工具链，在 Linux 上原生运行。
+两个 Injective EVM 套件都支持 Windows 与 Linux 原生操作，无需 WSL2 或 `injectived`。见
 [ADR 0001](adr/0001-evm-v2-runtime-and-migration-scope.md)。
 
 ```mermaid
@@ -77,8 +73,7 @@ Moderation、Economic、Username、Badge 与 Release。每批有界数量与字�
 历史链访问存在于 `archive/cosmwasm-v1`、只读的 `igit archive` 命令与显式
 Web 路由 `/archive/cosmwasm-v1`。该 Web 路由使用仅 GET 的智能查询适配器
 与每会话快照高度。它绝不签名或广播 CosmWasm 消息，也不是 EVM 套件验证
-失败时的普通 Web 回退。EVM V2 仍是唯一的 `SuiteDirectory` 信任根与唯一
-可写的产品路径。快照证据是固定高度、区块哈希绑定、清单完整、可供审计
+失败时的普通 Web 回退。写操作使用已验证的 Injective EVM `SuiteDirectory`。快照证据是固定高度、区块哈希绑定、清单完整、可供审计
 工具使用的。按 [ADR 0003](adr/0003-fresh-evm-suite-and-v1-archive-preview.md)
 接受的当前范围，它不构成套件 bootstrap 计划：EVM 套件从空状态启动，V1
 保持仅预览。
@@ -92,7 +87,7 @@ BYOS 后继：AWS S3 与 Cloudflare R2 是仅有的首期 provider，按仓库�
 Kubo、IPFS 网络或 iGit 的复制/网关服务。
 
 因为套件合约不可变，存储中立承诺是一个全新的后继套件
-（`contracts/evm-v2-successor`，`suiteVersion = 4`），已部署并激活于
+（`contracts/evm-v4-byos`，`suiteVersion = 4`），已部署并激活于
 Injective 测试网；v3 合约、ABI 与部署证据原封不动。全新后继不要求导入
 历史；迁移既有 v3 历史是单独获批的范围。既有的 v3 地址、ABI 与部署证据
 不得改标为后继证据。

@@ -4,7 +4,7 @@
 > 本文的“已部署并验证（2026-08）”只指 HK/US Kubo、网关、CAR 归档、CID
 > 同步、TLS 和 SSH 等 **IPFS 数据面**。文中的 `repo-registry`、CosmWasm
 > `update_ref` 和交易轮询描述属于 V1 历史控制面，不代表 EVM Suite 已部署、
-> 已迁移或已切流。EVM V2 的公开 `SuiteDirectory` 仍须等待完整 cutover 证据。
+> 已迁移或已切流。Suite v3 的公开 `SuiteDirectory` 仍须等待完整 cutover 证据。
 
 本文是 **Suite v3（legacy IPFS 路径）数据面**的建成记录，不是 v4 BYOS 路径的依赖：
 v4 用户使用自有 AWS S3 / Cloudflare R2 桶（已交付，仅限这两个 provider），不经过
@@ -40,11 +40,11 @@ v3 合约仍只接受 `ipfs://`，其 IPFS 行为冻结不变，见
 
 - **持久化副本**：推送者本地 Kubo、美国全量 Kubo、Fil.one CAR 归档。香港仅负责热缓存。
 - **大陆可达**：走自家 HK CN2 域名(HTTPS 直达，已实测)，不依赖任何被墙的公共网关。
-- **控制面边界**：上图的 V1 交易轮询只用于解释历史归档来源。当前 EVM V2
-  目标路径由 `SuiteDirectory` 定位 `RepositoryCore`；在真实 cutover 前，任何
+- **控制面边界**：上图的 V1 交易轮询只用于解释历史归档来源。Suite v3
+  路径由 `SuiteDirectory` 定位 `RepositoryCore`；在真实 cutover 前，任何
   indexer/reaper 都不得把旧 V1 地址或测试地址当作 EVM 生产配置。
 - **平台边界**：运维人员历史上把部分 SSH 凭据放在 WSL 中，不表示普通 Windows
-  客户端依赖 WSL2。EVM V2 的产品验收要求 Windows 和 Linux 分别使用原生环境。
+  客户端依赖 WSL2。Injective EVM 的产品验收要求 Windows 和 Linux 分别使用原生环境。
 
 ## 2. 组件明细
 

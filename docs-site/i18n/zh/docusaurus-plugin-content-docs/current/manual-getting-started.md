@@ -151,14 +151,14 @@ SuiteDirectory 地址。
 
 这是唯一的信任根。普通客户端每个代际只指向一个地址，绝不混用后端。
 
-**最新 EVM 代际（Suite v4）** 测试网：
+**Suite v4（BYOS）** 测试网：
 
 ```console
 $ igit config set evm_suite_directory_address 0xf987396475d0a4c96b722e993a95d8720a6292ad
 evm_suite_directory_address = 0xf987396475d0a4c96b722e993a95d8720a6292ad
 ```
 
-**较早 EVM 代际（Suite v3）** 测试网：
+**Suite v3（IPFS）** 测试网：
 
 ```console
 $ igit config set evm_suite_directory_address 0xf8844F90887731FFd607E1f59e39a3918F6eAb35
@@ -272,7 +272,7 @@ igit doctor (push)
 | `git` | Git 在 `PATH` 上 |
 | `git-remote-igit` | remote helper 在 `PATH` 上 |
 | `SuiteDirectory` | 已配置地址 |
-| `chain backend` | 已选择 EVM v3/v4 不可变套件后端 |
+| `chain backend` | 已选择 Injective EVM 不可变套件后端 |
 | `LCD` | 恒为 `SKIP`——普通运行时只用 EVM |
 | `read gateway` | 至少一个已配置读网关应答 `/healthz` |
 | `key_name` | 已配置签名密钥名 |
@@ -382,13 +382,13 @@ $ igit username release                                           # 释放
 
 公共 Web 应用 <https://www.igit.xyz> 无需任何安装即可读取同一条链。
 
-你的仓库，最新 EVM 代际（Suite v4）：
+你的仓库，Suite v4（BYOS）：
 
 ```text
 https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=4
 ```
 
-同名仓库在较早 EVM 代际（Suite v3）：
+同名仓库在Suite v3（IPFS）：
 
 ```text
 https://www.igit.xyz/inj1sh4v00qgzjy25a73mqheew8q200punaglrzec5/demo-showcase?suite=3
@@ -457,6 +457,6 @@ igit sponsor <owner> <repo> 0.5 "nice work"
 
 - 完整命令面 → [第 02 章 · CLI 命令参考](manual-cli-reference.md)
 - Web 应用 → [第 03 章 · Web 应用指南](manual-web-guide.md)
-- 最新代际端到端 → [第 04 章 · Suite v4](manual-suite-v4.md)
-- 较早代际端到端 → [第 05 章 · Suite v2 + v3](manual-suite-v2-v3.md)
+- [第 04 章 · Suite v4（BYOS）](manual-suite-v4.md)
+- [第 05 章 · Suite v3（IPFS）](manual-suite-v2-v3.md)
 - 出问题了 → [第 10 章 · 故障排查](manual-troubleshooting.md)

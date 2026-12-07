@@ -1,4 +1,4 @@
-# 05 · Suite v2 + v3 Walkthrough — The Earlier EVM Generation (IPFS)
+# 05 · Suite v3 Walkthrough — IPFS
 
 Status: manual chapter. Audience: users and developers. Last updated: 2026-10-05.
 
@@ -12,12 +12,8 @@ it receives no new storage features, and all new development happens on
 [Suite v4](manual-suite-v4.md). It remains fully readable and writable, and
 existing v3 repositories stay reachable through their original path forever.
 
-> **Why "v2 + v3"?** "EVM V2" is the *product-generation* name — the move of
-> the control plane from CosmWasm to Injective EVM. Suite v2 was **never
-> deployed** as an EVM suite; Suite v3 was the first EVM release. If a v2
-> suite ever surfaced, its refs would predate the successor ABI and would be
-> read through the v3 shape. That is why the web badge for this generation
-> reads **EVM V2 + V3** and the suite badge reads **Suite v3 · IPFS**.
+The repository page shows the **Suite v3** repository badge and the
+**Suite v3 · IPFS** suite badge.
 
 The worked example throughout this chapter is:
 
@@ -274,7 +270,7 @@ What you should see, and what it means:
 
 | Element | Expected on v3 |
 |---|---|
-| Contract type badge | **EVM V2 + V3** |
+| Repository badge | **Suite v3** |
 | Suite badge | "Suite v3 · IPFS" |
 | Description | `Injective EVM demo repository for igit.xyz` |
 | Stats row | HEAD SHA, branch count, tag count, packfile count (the demo ref carries one IPFS pack) |
@@ -291,10 +287,10 @@ runtime binding visible in
 through ordinary Git commits on an empty synthetic Suite snapshot — new demo
 data, unrelated to the legacy CosmWasm registry.
 
-The `?suite=3` parameter selects this copy. Compare the same name on the
-latest generation with [`?suite=4`](manual-suite-v4.md#step-6--browse-the-repository-in-the-web-application):
-that page shows **EVM V4 / BYOS** badges instead, and its packs live in a
-user-owned bucket rather than on IPFS.
+The `?suite=3` parameter selects this copy. Compare the same name on
+Suite v4 (BYOS) with [`?suite=4`](manual-suite-v4.md#step-6--browse-the-repository-in-the-web-application):
+that page shows **Suite v4** and **Suite v4 · BYOS**. Its packs live in a
+user-owned bucket.
 
 ## Step 7 — Know what you just proved
 
@@ -304,7 +300,7 @@ user-owned bucket rather than on IPFS.
 - [x] `igit refs` reports the commit and the pack count.
 - [x] A gateway-only clone succeeded with no local Kubo.
 - [x] The web application renders the repository under `?suite=3` with the
-      **EVM V2 + V3 / Suite v3 · IPFS** badges.
+      **Suite v3** and **Suite v3 · IPFS** badges.
 
 ## Migrations, in one paragraph each
 

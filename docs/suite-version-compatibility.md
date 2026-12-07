@@ -10,12 +10,12 @@ repository content is retrieved, and what the CLI and web clients support.
 
 ## Protocol Version Table
 
-| Version | Era | Ref shape on-chain | Pack retrieval | CLI reader | Web reader |
+| Version | Suite or platform | Ref shape on-chain | Pack retrieval | CLI reader | Web reader |
 |---------|-----|-------------------|----------------|------------|------------|
 | v1 | CosmWasm (archived) | CosmWasm contract state | IPFS (historic) | archive tooling (read-only) | `cosmwasm-v1.ts` (archive tab) |
-| v2 | EVM (pre-v3, none deployed) | — (assumed same as v3) | — | — (v3 fallback) | v3 fallback |
-| v3 | EVM V2 first release | `commitSha + packUris(string[])` | IPFS gateway | legacy path (Kubo/gateways) | `registry.ts` legacy + `gitstore.ts` loadRef |
-| v4 | EVM V2 successor | `manifestDigest + manifestSize + bootstrapLocator + revision` | BYOS (aws-s3/cloudflare-r2) | BYOS path (verified manifest) | `registry.ts` successor + `gitstore.ts` loadVerifiedRef |
+| v2 | Undeployed | — | — | Unsupported | Unsupported |
+| v3 | Suite v3 (IPFS) | `commitSha + packUris(string[])` | IPFS gateway | legacy path (Kubo/gateways) | `registry.ts` legacy + `gitstore.ts` loadRef |
+| v4 | Suite v4 (BYOS) | `manifestDigest + manifestSize + bootstrapLocator + revision` | BYOS (aws-s3/cloudflare-r2) | BYOS path (verified manifest) | `registry.ts` successor + `gitstore.ts` loadVerifiedRef |
 | v5+ | Future | Unknown | Unknown | — (would need update) | v4 ABI fallback + warning |
 
 ## Rules
@@ -25,8 +25,8 @@ The `suiteVersion()` call on the SuiteDirectory contract determines which
 protocol shape is used for reads and writes. Clients never guess; they read
 the version from the chain and dispatch accordingly.
 
-### R2: v3 and older → IPFS path
-Suites with `suiteVersion <= 3` store refs as `commitSha + packUris[]` where
+### R2: Suite v3 → IPFS path {#r2-v3-and-older--ipfs-path}
+Suite v3 stores refs as `commitSha + packUris[]` where
 each packUri is an `ipfs://CID`. Content is fetched through IPFS gateways.
 This path is frozen; no new features will be added.
 

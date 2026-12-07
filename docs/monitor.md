@@ -1,5 +1,7 @@
 # Public Monitor Dashboard
 
+For the current Web Monitor, see the [Web application guide](manual-web-guide.md#public-monitor). The first-release design below covers the Suite v3 source.
+
 ## Product Decision
 
 `Monitor` is a public, read-only page for visitors to inspect the observable
@@ -10,7 +12,7 @@ smaller than an internal operations console:
   status;
 - the CosmWasm V1 archive appears only as an independent read-only source
   status with links to its archive viewer and public contract explorer;
-- EVM V2 and CosmWasm V1 remain separate data sources and are never presented
+- Suite v3 and CosmWasm V1 remain separate data sources and are never presented
   as one unqualified total;
 - a redacted public storage-topology strip identifies the HK/US IPFS gateways
   and the Filebase/Fil.one provider roles without exposing operational metrics;
@@ -28,7 +30,7 @@ claim live uptime or capacity.
 ## Audience And Non-Goals
 
 The audience is any visitor, including users who have not connected a wallet.
-The page must remain useful when the EVM V2 `SuiteDirectory` is not configured
+The page must remain useful when the Suite v3 `SuiteDirectory` is not configured
 or has not passed verification; in that state it reports the EVM source as
 unavailable while still allowing visitors to open the independent V1 archive.
 
@@ -46,7 +48,7 @@ The first release does not claim to provide:
 
 | Source | Public use in Monitor | Required label | Current limitation |
 | --- | --- | --- | --- |
-| Verified EVM V2 `SuiteDirectory` | Suite status, latest block, recent decoded activity, and any repository data reachable through the verified Directory | `EVM V2` | The checked-in profile has no real Directory yet. Activity is a bounded recent-block observation, not an all-time index. |
+| Verified Suite v3 `SuiteDirectory` | Suite status, latest block, recent decoded activity, and any repository data reachable through the verified Directory | `Suite v3` | The checked-in profile has no real Directory yet. Activity is a bounded recent-block observation, not an all-time index. |
 | CosmWasm V1 archive contract | Contract availability, session snapshot height, and links to the explicit archive viewer and public Injective Explorer | `CosmWasm V1 archive` and `Read-only` | Repository lookup remains in the dedicated archive viewer. The first Monitor release does not enumerate or aggregate V1 repositories. |
 | IPFS gateway and Git pack audit | Independent reachability probes for the HK hot-tier and US durable-archive gateways, plus packfile health for indexed repositories/CIDs | `IPFS observation` | Each gateway uses three consecutive direct-browser `/ipfs/` probes and displays the median response latency. Results describe the visitor's current ISP path, not global performance. |
 | Curated storage topology | Public HK/US gateway inventory plus Filebase and Fil.one provider roles and public endpoints | `IPFS gateways` and `Public inventory` | Provider badges describe the configured role only; browser code does not query private S3 metrics or credentials. |
@@ -78,7 +80,7 @@ manually.
 
 The top of the page shows four compact status items:
 
-1. **EVM V2 Suite** — `Verified`, `Not configured`, `Verification failed`, or
+1. **Suite v3** — `Verified`, `Not configured`, `Verification failed`, or
    `Stale`, with chain ID and latest block when available.
 2. **CosmWasm V1 archive** — `Online`, `Read-only`, `Unavailable`, or `Stale`,
    with the session snapshot height and shortened contract address.
@@ -132,7 +134,7 @@ The Activity table displays at most the recent bounded result set and includes:
 
 - action (`create_repo`, `update_ref`, `sponsor`, `award_badge`, moderation,
   and other decoded actions supported by the source);
-- source badge (`EVM V2` in the first release);
+- source badge (`Suite v3` in the first release);
 - owner and repository;
 - actor, shortened by default;
 - block/height and relative time;
@@ -226,7 +228,7 @@ Prometheus textfiles directly from a browser.
 ## Acceptance Criteria For The MVP
 
 - A visitor can open `#/monitor` without connecting a wallet.
-- EVM V2, V1 archive, and IPFS values have distinct source badges.
+- Suite v3, V1 archive, and IPFS values have distinct source badges.
 - The V1 status links to the explicit archive route and is visibly read-only.
 - Monitor does not render a V1 repository list or cross-owner aggregate
   repository data in the first release.

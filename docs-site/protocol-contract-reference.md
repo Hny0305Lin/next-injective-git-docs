@@ -11,8 +11,8 @@ Scope: the immutable EVM contract suite (Suite v3), the storage-neutral successo
 
 | Path | Contents |
 |---|---|
-| `contracts/evm-v2/` | Suite v3 — nine Solidity contracts, `foundry.toml`, checked-in `abi/`, `artifacts/`, `out/`, `test/SuiteArchitecture.t.sol` |
-| `contracts/evm-v2-successor/` | Suite v4 — BYOS successor; evolved `RepositoryCore.sol` plus byte-identical copies of the other eight sources |
+| `contracts/evm-v3-ipfs/` | Suite v3 — nine Solidity contracts, `foundry.toml`, checked-in `abi/`, `artifacts/`, `out/`, `test/SuiteArchitecture.t.sol` |
+| `contracts/evm-v4-byos/` | Suite v4 — BYOS successor; evolved `RepositoryCore.sol` plus byte-identical copies of the other eight sources |
 | `docs/storage-byos.md` | BYOS implementation specification (Chinese, with English status header) |
 | `docs/adr/0002-pluggable-pack-storage.md` | Pack storage pluggability decision (2026-08-14) |
 | `docs/adr/0004-mainnet-storage-neutral-successor-and-byos-scope.md` | Confirmed first-release scope: successor + AWS/R2 BYOS |
@@ -23,7 +23,7 @@ Scope: the immutable EVM contract suite (Suite v3), the storage-neutral successo
 | `docs/roadmap-byos-providers.md` | Mainland-China S3-compatible provider candidates — **roadmap only** |
 | `docs/glossary.md` | Terminology boundaries, including the six provider candidates |
 
-The v3 sources, ABIs, artifacts and deployment evidence under `contracts/evm-v2` are described as **untouched** by the successor work; both suites coexist behind on-chain version dispatch.
+The v3 sources, ABIs, artifacts and deployment evidence under `contracts/evm-v3-ipfs` are described as **untouched** by the successor work; both suites coexist behind on-chain version dispatch.
 
 ---
 
@@ -31,7 +31,7 @@ The v3 sources, ABIs, artifacts and deployment evidence under `contracts/evm-v2`
 
 ### 1.1 Classification
 
-Source: `contracts/evm-v2/README.md` and `contracts/evm-v2/src/suite/ISuite.sol`.
+Source: `contracts/evm-v3-ipfs/README.md` and `contracts/evm-v3-ipfs/src/suite/ISuite.sol`.
 
 **Infrastructure contracts (2)** — they are *not* members of `SuiteIds` and are not part of the seven-module activation loop:
 
@@ -545,7 +545,7 @@ Wallet connection is deliberately **independent** of this verification: connecti
 
 ## 3. Suite v3 vs Suite v4 ref shape
 
-### 3.1 Suite v3 — `contracts/evm-v2/src/RepositoryCore.sol`
+### 3.1 Suite v3 — `contracts/evm-v3-ipfs/src/RepositoryCore.sol`
 
 ```solidity
 struct GitRef {
@@ -566,7 +566,7 @@ struct GitRef {
 - `deleteRef` performs a full `delete _refs[repoId][refId]` and removes the name from `_refNames` by swap-and-pop. There is no tombstone; the revision concept does not exist in v3.
 - `forkRepository` copies every ref (`commitSha`, `packUris`, fresh `updatedAt`/`updatedBy`) up to `MAX_FORK_REFS` (64).
 
-### 3.2 Suite v4 — `contracts/evm-v2-successor/src/RepositoryCore.sol`
+### 3.2 Suite v4 — `contracts/evm-v4-byos/src/RepositoryCore.sol`
 
 ```solidity
 /// @notice Commitment-shaped ref state. `commitSha` is intentionally absent:
@@ -660,7 +660,7 @@ function _validateCommitment(bytes32 digest, uint96 size, string memory locator)
 
 ### 3.3 Byte-identity between the suites (verified)
 
-I computed SHA-256 over both trees. The following files in `contracts/evm-v2-successor/src` are **byte-identical** to their `contracts/evm-v2/src` counterparts:
+I computed SHA-256 over both trees. The following files in `contracts/evm-v4-byos/src` are **byte-identical** to their `contracts/evm-v3-ipfs/src` counterparts:
 
 `BadgeModule.sol`, `EconomicModule.sol`, `ModerationModule.sol`, `RecoveryModule.sol`, `ReleaseModule.sol`, `UsernameModule.sol`, `BootstrapCoordinator.sol`, `suite/ISuite.sol`, `suite/SuiteModule.sol`.
 
@@ -1004,7 +1004,7 @@ These are documented as a **2026-09-13 official-documentation capability check, 
 
 ### 8.1 Solidity version (fixed)
 
-`solc_version = "0.8.24"` in both `contracts/evm-v2/foundry.toml` and `contracts/evm-v2-successor/foundry.toml`, and every source file declares `pragma solidity 0.8.24;` (not `^0.8.24`). The npm dev dependency is pinned: `"solc": "0.8.24"`. The gate *"fixes Solidity at `0.8.24`."*
+`solc_version = "0.8.24"` in both `contracts/evm-v3-ipfs/foundry.toml` and `contracts/evm-v4-byos/foundry.toml`, and every source file declares `pragma solidity 0.8.24;` (not `^0.8.24`). The npm dev dependency is pinned: `"solc": "0.8.24"`. The gate *"fixes Solidity at `0.8.24`."*
 
 ### 8.2 Foundry configuration (both suites)
 
@@ -1034,8 +1034,8 @@ The package intentionally has **no external dependencies**; tests deploy product
 
 **Portable gate (no Foundry required).** `npm ci` then `npm run check`:
 
-- v3 — `contracts/evm-v2/package.json`: `"check": "node ../../scripts/evm-suite-solc-check.mjs"`, plus `"abi"` (`--write-abi`) and `"artifacts"` (`--write-artifacts`).
-- v4 — `contracts/evm-v2-successor/package.json`: `"check": "node ../../scripts/evm-successor-solc-check.mjs"`, plus the same `abi`/`artifacts` modes.
+- v3 — `contracts/evm-v3-ipfs/package.json`: `"check": "node ../../scripts/evm-suite-solc-check.mjs"`, plus `"abi"` (`--write-abi`) and `"artifacts"` (`--write-artifacts`).
+- v4 — `contracts/evm-v4-byos/package.json`: `"check": "node ../../scripts/evm-successor-solc-check.mjs"`, plus the same `abi`/`artifacts` modes.
 
 The gate compiles with the locked solc 0.8.24 and the same optimizer/`viaIR` settings as Foundry, compiles the suite state-machine tests, rejects forbidden upgrade primitives (`delegatecall`, `selfdestruct`), and enforces EIP-170 and EIP-3860 limits. The v4 gate additionally verifies the "unchanged from v3" file set and checks in `abi/` and `artifacts/` under schema `igit.evm-successor.solc-artifact.v1`.
 
@@ -1065,8 +1065,8 @@ Foundry is described as additionally executing bootstrap ordering, double-finali
 **Successor gate commands (README):**
 
 ```powershell
-npm ci --prefix contracts/evm-v2-successor
-npm run check --prefix contracts/evm-v2-successor
+npm ci --prefix contracts/evm-v4-byos
+npm run check --prefix contracts/evm-v4-byos
 ```
 
 **Go bindings.** The successor's Go bindings live in `cli/internal/chain/successor` (embedded ABIs plus a contract-faithful fake chain for tests). The embedded ABIs must stay identical to `abi/*.json`; `TestEmbeddedSuccessorABIsMatchSolidityArtifacts` fails the build on drift.

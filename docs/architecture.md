@@ -1,7 +1,7 @@
 # Immutable EVM Suite Architecture
 
 Scope updated: 2026-10-05 (Asia/Shanghai). Suite v4 (BYOS successor) is
-implemented in `contracts/evm-v2-successor`, deployed and active on Injective
+implemented in `contracts/evm-v4-byos`, deployed and active on Injective
 testnet, and reached by CLI/Web through on-chain version dispatch; real
 Cloudflare R2 end-to-end Git flows PASS. The 2026-09-13 audit facts remain
 bound to the [audit baseline](reconciliation-baseline-2026-09-12.md). Still
@@ -10,9 +10,9 @@ mainnet approval.
 The first mainnet target is fixed by [ADR 0004](adr/0004-mainnet-storage-neutral-successor-and-byos-scope.md):
 user-owned AWS/R2 buckets on a storage-neutral successor, not an IPFS-only v3 launch.
 
-## Current Implementation: EVM V2 Generation, Suite Versions 3 And 4
+## Current Implementation: Suite v3 (IPFS) and Suite v4 (BYOS) {#current-implementation-evm-v2-generation-suite-versions-3-and-4}
 
-The ordinary product code path is EVM V2. A network profile contains endpoints,
+The control plane runs on Injective EVM. A network profile contains endpoints,
 chain ID, and one `SuiteDirectory` address. CLI, the ordinary Web repository
 path, and `git-remote-igit` resolve all current contracts from that Directory
 and fail closed unless its on-chain `suiteVersion()` is 3 or 4, it is active,
@@ -22,12 +22,9 @@ IPFS path; version 4 dispatches to the BYOS manifest-commitment path (see
 exposes a separate, explicit CosmWasm V1 archive viewer for historical
 read-only inspection; that viewer is not an alternate SuiteDirectory and does
 not participate in ordinary Git operations.
-EVM V2 is a product-generation name; Suite versions 3 (IPFS) and 4 (BYOS
-successor) are protocol versions, not alternative Cosmos/EVM runtimes.
-
-This is the EVM V2 product generation because CosmWasm V1 required a WSL2-hosted
-Push toolchain on Windows while Linux ran natively. The EVM path removes WSL2
-and `injectived` from ordinary Windows and Linux prerequisites. See
+CosmWasm V1 required a WSL2-hosted Push toolchain on Windows while Linux ran
+natively. Both Injective EVM suites support native Windows and Linux workflows
+without WSL2 or `injectived`. See
 [ADR 0001](adr/0001-evm-v2-runtime-and-migration-scope.md).
 
 ```mermaid
@@ -87,8 +84,7 @@ Historical chain access exists under `archive/cosmwasm-v1`, the read-only
 `igit archive` command, and the explicit Web route `/archive/cosmwasm-v1`.
 The Web route uses a GET-only smart-query adapter and a per-session snapshot
 height. It never signs or broadcasts CosmWasm messages, and it is not an
-ordinary Web fallback when EVM Suite verification fails. EVM V2 remains the
-sole `SuiteDirectory` trust root and the only write-capable product path.
+ordinary Web fallback when EVM Suite verification fails. Writes use the verified Injective EVM `SuiteDirectory`.
 Snapshot evidence is fixed-height, block-hash bound, inventory complete, and
 available for audit tooling. Under the accepted current scope in
 [ADR 0003](adr/0003-fresh-evm-suite-and-v1-archive-preview.md), it does not become
@@ -105,7 +101,7 @@ object-storage path does not probe or require Kubo, the IPFS network, or the
 iGit replication/gateway services.
 
 Because Suite contracts are immutable, the storage-neutral commitment is a new
-successor Suite (`contracts/evm-v2-successor`, `suiteVersion = 4`), deployed
+successor Suite (`contracts/evm-v4-byos`, `suiteVersion = 4`), deployed
 and active on Injective testnet; v3 contracts, ABIs, and deployment evidence
 are untouched. A fresh successor does not require history import; migrating
 existing v3 history is a separate approved scope. Existing v3 addresses, ABIs
