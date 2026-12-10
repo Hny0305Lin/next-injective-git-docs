@@ -1,6 +1,6 @@
 # 项目文档入口
 
-文档更新日期：2026-12-07（Asia/Shanghai）。当前交付见[项目状态](project-status.md)、
+文档更新日期：2026-12-10（Asia/Shanghai）。当前交付见[项目状态](project-status.md)、
 [Suite v5 实验](suite-v5-cypheros.md)与 [S01–S08 待办](backlog.md)。
 [事实基线](reconciliation-baseline-2026-09-12.md)保留 2026-09-13 的历史审计。
 状态限定为 PASS、FAIL、BLOCKED、NOT PROVEN、HISTORICAL，定义和原始命令输出见基线。
@@ -23,11 +23,18 @@
 | [验收规则](acceptance-evidence.md)、[发布规则](release.md) | 将来验收和发布条件 | 本轮未通过最终 gate |
 | [历史部署证据](../evidence/testnet-deployment-2026-08-25/) | 旧部署/激活资料 | HISTORICAL；本轮 RPC 记录位于基线 |
 
-以下文件保留原样并统一标记为：**“历史迁移草稿/未对齐报告，不作为当前项目状态依据。”**
+历史审计和迁移记录应按其发生时的范围阅读，不代表当前文件清单或项目状态。2026-12-10，主仓库根目录以下六份重复且过时的迁移/优先级报告已从当前版本移除：
 
-- 根目录 MIGRATION-COMPLETE.md、MIGRATION-REPORT-P1P2.md、A01-BXX-MIGRATION-REPORT.md，以及其余 MIGRATION-/PRIORITY- 草稿。
-- docs/a11-storage-indexer-v2.md、docs/PRIORITY-MAPPING.md。
-- docs/evm-v2-handoff.md、docs/liveagent-evm-v2-context.md、docs/project-knowledge-base-zh.md 中的旧状态快照属于 HISTORICAL；架构描述需按当前代码逐条引用。
+- `A01-BXX-MIGRATION-REPORT.md`
+- `MIGRATION-COMPLETE.md`
+- `MIGRATION-EXECUTION-SUMMARY-ZH.md`
+- `MIGRATION-REPORT-P1P2.md`
+- `PRIORITY-MIGRATION-DONE.md`
+- `PRIORITY-UPDATE-COMPLETE.md`
+
+这些文件不属于文档站挂载的 `docs/`，也不会作为站点页面发布。其历史内容仍可从主仓库 Git 历史追溯。事实基线中关于它们当时保留状态的记录仅反映 2026-09-13 审计时点，基线保持原样。
+
+仍保留的历史工作记录包括 [A11 存储索引器](a11-storage-indexer-v2.md)、[优先级映射](PRIORITY-MAPPING.md)、[EVM v2 交接](evm-v2-handoff.md)、[LiveAgent 上下文](liveagent-evm-v2-context.md) 和 [项目知识库](project-knowledge-base-zh.md)。其中的旧状态快照属于 HISTORICAL；架构描述需按当前代码逐条引用。
 
 旧文档中的 P1.1/P1.2/P1.3 分别被用于“operator/部署/激活”和“Moderation/索引/ABI”两套含义，不能互换。旧问题使用 R01–R08，新增存储任务使用 S01–S08。
 
